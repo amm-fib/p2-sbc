@@ -1,0 +1,47 @@
+;;; ontologia_provisional.pins
+;;; Instancies inicials PROVISIONALS. Durades i flags a contrastar amb les guies.
+
+;;; --- Malalties ---
+([hipertensio] of Malaltia (nom "Hipertensio") (flagsProhibits valsalva))
+([osteoporosi] of Malaltia (nom "Osteoporosi") (flagsProhibits caiguda impacte))
+([artrosi] of Malaltia (nom "Artrosi") (flagsProhibits impacte))
+
+;;; --- Exercicis de resistencia ---
+([caminar] of Exercici (nom "Caminar") (capacitat resistencia) (dificultat 1)
+  (duradaMin 10) (part escalfament principal tornada))
+([bicicleta-estatica] of Exercici (nom "Bicicleta estatica") (capacitat resistencia)
+  (dificultat 1) (duradaMin 15) (part principal))
+([aquagim] of Exercici (nom "Aquagim") (capacitat resistencia) (dificultat 2)
+  (duradaMin 20) (part principal))
+([caminar-rapid] of Exercici (nom "Caminar rapid") (capacitat resistencia)
+  (dificultat 2) (duradaMin 15) (part principal))
+
+;;; --- Exercicis de forca ---
+([aixecar-cadira] of Exercici (nom "Aixecar-se de la cadira") (capacitat forca)
+  (dificultat 1) (duradaMin 8) (part principal))
+([banda-elastica] of Exercici (nom "Banda elastica") (capacitat forca)
+  (dificultat 2) (duradaMin 10) (part principal))
+([pujar-esglao] of Exercici (nom "Pujar un esglao") (capacitat forca)
+  (dificultat 3) (duradaMin 8) (flagsRisc caiguda) (part principal))
+([pes-lleuger] of Exercici (nom "Pes lleuger") (capacitat forca)
+  (dificultat 2) (duradaMin 10) (flagsRisc valsalva) (part principal))
+
+;;; --- Exercicis d'equilibri ---
+([suport-un-peu] of Exercici (nom "Suport a un peu") (capacitat equilibri)
+  (dificultat 2) (duradaMin 5) (flagsRisc caiguda) (part principal))
+([caminar-tandem] of Exercici (nom "Caminar tandem") (capacitat equilibri)
+  (dificultat 2) (duradaMin 5) (flagsRisc caiguda) (part principal))
+([caminar-talons] of Exercici (nom "Caminar de talons") (capacitat equilibri)
+  (dificultat 1) (duradaMin 5) (flagsRisc caiguda) (part principal))
+([desplacament-lateral] of Exercici (nom "Desplacament lateral") (capacitat equilibri)
+  (dificultat 1) (duradaMin 5) (part escalfament principal))
+
+;;; --- Exercicis de flexibilitat ---
+([estirament-coll] of Exercici (nom "Estirament de coll") (capacitat flexibilitat)
+  (dificultat 1) (duradaMin 3) (part escalfament tornada))
+([estirament-espatlla] of Exercici (nom "Estirament d'espatlla") (capacitat flexibilitat)
+  (dificultat 1) (duradaMin 3) (part escalfament tornada))
+([estirament-cames] of Exercici (nom "Estirament de cames") (capacitat flexibilitat)
+  (dificultat 1) (duradaMin 5) (part tornada))
+([mobilitat-maluc] of Exercici (nom "Mobilitat de maluc") (capacitat flexibilitat)
+  (dificultat 1) (duradaMin 4) (part escalfament))
