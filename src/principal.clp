@@ -5,7 +5,7 @@
 (load "ontologia/ontologia_clips.pont")
 
 ;;; Carregar les plantilles dels fets de treball (perfil...)
-(load "coneixement/coneixement.clp")
+(load "src/coneixement.clp")
 
 ;;; Carregar els moduls
 (load "src/preguntes.clp")
