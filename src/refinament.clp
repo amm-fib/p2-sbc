@@ -75,11 +75,8 @@
          ?restriccions)
    )
 
-   (printout t crlf
-      "===== EXERCICIS COMPATIBLES =====" crlf)
+   ;;; Guardar els exercicis compatibles
 
-   (foreach ?exercici ?seleccionats
-      (printout t
-         "- " (send ?exercici get-nom) crlf)
-   )
+    (assert (exercicis-compatibles
+    (exercicis ?seleccionats)))
 )

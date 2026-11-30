@@ -68,3 +68,10 @@
       (type SYMBOL)
       (allowed-symbols resistencia forca equilibri flexibilitat))
 )
+
+;;; Resultat del filtratge d'exercicis
+
+(deftemplate MAIN::exercicis-compatibles
+   (multislot exercicis
+      (type INSTANCE-ADDRESS))
+)
