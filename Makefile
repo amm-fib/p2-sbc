@@ -16,3 +16,6 @@ zip:
 clean:
 	@rm -f $(FITXER_ZIP)
 	@echo "Fitxer ZIP eliminat."
+
+exe:
+	@clips -f2 src/principal.clp

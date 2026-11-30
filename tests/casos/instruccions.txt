@@ -1,0 +1,13 @@
+COM HA DE SER UN CAS DE PROVA?
+
+Un cas de prova ha de tenir 8 respostes, una per linea, ja que de moment tenim
+6 preguntes pero la de malalties son 3 subpreguntes. Un primer exemple seria:
+
+    72
+    1
+    1
+    si
+    no
+    no
+    3
+    30
