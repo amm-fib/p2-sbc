@@ -1,4 +1,4 @@
-; Mon Nov 30 14:06:41 CET 2026
+; Mon Nov 30 14:16:10 CET 2026
 ; 
 ;+ (version "3.5")
 ;+ (build "Build 660")
@@ -32,7 +32,7 @@
 		(create-accessor read-write))
 	(single-slot activitatHabitual
 		(type SYMBOL)
-		(allowed-values Sedentari ocasional Habitual)
+		(allowed-values sedentari ocasional habitual)
 ;+		(cardinality 0 1)
 		(create-accessor read-write))
 	(single-slot capacitat
@@ -194,7 +194,7 @@
 	(role concrete)
 	(single-slot activitatHabitual
 		(type SYMBOL)
-		(allowed-values Sedentari ocasional Habitual)
+		(allowed-values sedentari ocasional habitual)
 ;+		(cardinality 0 1)
 		(create-accessor read-write))
 	(single-slot diesDisponibles

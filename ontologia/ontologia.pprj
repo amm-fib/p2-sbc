@@ -1,4 +1,4 @@
-; Mon Nov 30 14:06:41 CET 2026
+; Mon Nov 30 14:16:10 CET 2026
 ; 
 ;+ (version "3.5")
 ;+ (build "Build 660")
@@ -20,9 +20,9 @@
 ([BROWSER_SLOT_NAMES] of  Property_List
 
 	(properties
-		[ontologia_ProjectKB_Class75]
-		[ontologia_ProjectKB_Class76]
-		[ontologia_ProjectKB_Class77]))
+		[ontologia_ProjectKB_Class93]
+		[ontologia_ProjectKB_Class94]
+		[ontologia_ProjectKB_Class95]))
 
 ([CLSES_TAB] of  Widget
 
@@ -499,21 +499,6 @@
 ([ontologia_ProjectKB_Class74] of  Property_List
 )
 
-([ontologia_ProjectKB_Class75] of  String
-
-	(name ":INSTANCE-ANNOTATION")
-	(string_value "%3AANNOTATION-TEXT"))
-
-([ontologia_ProjectKB_Class76] of  String
-
-	(name ":PAL-CONSTRAINT")
-	(string_value "%3APAL-NAME"))
-
-([ontologia_ProjectKB_Class77] of  String
-
-	(name ":META-CLASS")
-	(string_value "%3ANAME"))
-
 ([ontologia_ProjectKB_Class8] of  Property_List
 )
 
@@ -522,6 +507,21 @@
 	(is_hidden TRUE)
 	(property_list [ontologia_ProjectKB_Class10])
 	(widget_class_name "uk.ac.man.cs.mig.coode.debugger.test.DebuggerTestTab"))
+
+([ontologia_ProjectKB_Class93] of  String
+
+	(name ":INSTANCE-ANNOTATION")
+	(string_value "%3AANNOTATION-TEXT"))
+
+([ontologia_ProjectKB_Class94] of  String
+
+	(name ":PAL-CONSTRAINT")
+	(string_value "%3APAL-NAME"))
+
+([ontologia_ProjectKB_Class95] of  String
+
+	(name ":META-CLASS")
+	(string_value "%3ANAME"))
 
 ([option_instance] of  Options
 
