@@ -1,4 +1,152 @@
-; Sat Nov 28 20:20:46 CET 2026
+; Mon Nov 30 12:47:18 CET 2026
 ; 
 ;+ (version "3.5")
 ;+ (build "Build 660")
+
+([aixecar-cadira] of  Exercici
+
+	(capacitat forca)
+	(dificultat 1)
+	(duradaMin 8)
+	(nom "Aixecar-se de la cadira")
+	(part principal))
+
+([aquagim] of  Exercici
+
+	(capacitat resistencia)
+	(dificultat 2)
+	(duradaMin 20)
+	(nom "Aquagim")
+	(part principal))
+
+([artrosi] of  Malaltia
+
+	(flagsProhibits impacte)
+	(nom "Artrosi"))
+
+([banda-elastica] of  Exercici
+
+	(capacitat forca)
+	(dificultat 2)
+	(duradaMin 10)
+	(nom "Banda elastica")
+	(part principal))
+
+([bicicleta-estatica] of  Exercici
+
+	(capacitat resistencia)
+	(dificultat 1)
+	(duradaMin 15)
+	(nom "Bicicleta estatica")
+	(part principal))
+
+([caminar] of  Exercici
+
+	(capacitat resistencia)
+	(dificultat 1)
+	(duradaMin 10)
+	(nom "Caminar")
+	(part escalfament principal tornada))
+
+([caminar-rapid] of  Exercici
+
+	(capacitat resistencia)
+	(dificultat 2)
+	(duradaMin 15)
+	(nom "Caminar rapid")
+	(part principal))
+
+([caminar-talons] of  Exercici
+
+	(capacitat equilibri)
+	(dificultat 1)
+	(duradaMin 5)
+	(flagsRisc caiguda)
+	(nom "Caminar de talons")
+	(part principal))
+
+([caminar-tandem] of  Exercici
+
+	(capacitat equilibri)
+	(dificultat 2)
+	(duradaMin 5)
+	(flagsRisc caiguda)
+	(nom "Caminar tandem")
+	(part principal))
+
+([desplacament-lateral] of  Exercici
+
+	(capacitat equilibri)
+	(dificultat 1)
+	(duradaMin 5)
+	(nom "Desplacament lateral")
+	(part escalfament principal))
+
+([estirament-cames] of  Exercici
+
+	(capacitat flexibilitat)
+	(dificultat 1)
+	(duradaMin 5)
+	(nom "Estirament de cames")
+	(part tornada))
+
+([estirament-coll] of  Exercici
+
+	(capacitat flexibilitat)
+	(dificultat 1)
+	(duradaMin 3)
+	(nom "Estirament de coll")
+	(part escalfament tornada))
+
+([estirament-espatlla] of  Exercici
+
+	(capacitat flexibilitat)
+	(dificultat 1)
+	(duradaMin 3)
+	(nom "Estirament d'espatlla")
+	(part escalfament tornada))
+
+([hipertensio] of  Malaltia
+
+	(flagsProhibits valsalva)
+	(nom "Hipertensio"))
+
+([mobilitat-maluc] of  Exercici
+
+	(capacitat flexibilitat)
+	(dificultat 1)
+	(duradaMin 4)
+	(nom "Mobilitat de maluc")
+	(part escalfament))
+
+([osteoporosi] of  Malaltia
+
+	(flagsProhibits caiguda impacte)
+	(nom "Osteoporosi"))
+
+([pes-lleuger] of  Exercici
+
+	(capacitat forca)
+	(dificultat 2)
+	(duradaMin 10)
+	(flagsRisc valsalva)
+	(nom "Pes lleuger")
+	(part principal))
+
+([pujar-esglao] of  Exercici
+
+	(capacitat forca)
+	(dificultat 3)
+	(duradaMin 8)
+	(flagsRisc caiguda)
+	(nom "Pujar un esglao")
+	(part principal))
+
+([suport-un-peu] of  Exercici
+
+	(capacitat equilibri)
+	(dificultat 2)
+	(duradaMin 5)
+	(flagsRisc caiguda)
+	(nom "Suport a un peu")
+	(part principal))

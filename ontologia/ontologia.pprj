@@ -1,4 +1,4 @@
-; Sat Nov 28 20:20:46 CET 2026
+; Mon Nov 30 12:47:18 CET 2026
 ; 
 ;+ (version "3.5")
 ;+ (build "Build 660")
@@ -20,9 +20,9 @@
 ([BROWSER_SLOT_NAMES] of  Property_List
 
 	(properties
-		[ontologia_ProjectKB_Class75]
-		[ontologia_ProjectKB_Class76]
-		[ontologia_ProjectKB_Class77]))
+		[ontologia_ProjectKB_Class10090]
+		[ontologia_ProjectKB_Class10091]
+		[ontologia_ProjectKB_Class10092]))
 
 ([CLSES_TAB] of  Widget
 
@@ -62,9 +62,6 @@
 ([INSTANCES_TAB] of  Widget
 
 	(widget_class_name "edu.stanford.smi.protege.widget.InstancesTab"))
-
-([KB_172617_Class0] of  Map
-)
 
 ([KB_192265_Class0] of  String
 
@@ -166,6 +163,9 @@
 	(name "classes_file_name")
 	(string_value "ontologia.pont"))
 
+([KB_930112_Class0] of  Map
+)
+
 ([LAYOUT_PROPERTIES] of  Property_List
 
 	(name "layout properties")
@@ -179,6 +179,21 @@
 
 ([ontologia_ProjectKB_Class10] of  Property_List
 )
+
+([ontologia_ProjectKB_Class10090] of  String
+
+	(name ":INSTANCE-ANNOTATION")
+	(string_value "%3AANNOTATION-TEXT"))
+
+([ontologia_ProjectKB_Class10091] of  String
+
+	(name ":PAL-CONSTRAINT")
+	(string_value "%3APAL-NAME"))
+
+([ontologia_ProjectKB_Class10092] of  String
+
+	(name ":META-CLASS")
+	(string_value "%3ANAME"))
 
 ([ontologia_ProjectKB_Class101] of  String
 
@@ -499,21 +514,6 @@
 ([ontologia_ProjectKB_Class74] of  Property_List
 )
 
-([ontologia_ProjectKB_Class75] of  String
-
-	(name ":INSTANCE-ANNOTATION")
-	(string_value "%3AANNOTATION-TEXT"))
-
-([ontologia_ProjectKB_Class76] of  String
-
-	(name ":META-CLASS")
-	(string_value "%3ANAME"))
-
-([ontologia_ProjectKB_Class77] of  String
-
-	(name ":PAL-CONSTRAINT")
-	(string_value "%3APAL-NAME"))
-
 ([ontologia_ProjectKB_Class8] of  Property_List
 )
 
@@ -601,8 +601,8 @@
 	(browser_slot_names [BROWSER_SLOT_NAMES])
 	(customized_instance_widgets
 		[INSTANCE_ANNOTATION_FORM_WIDGET]
-		[STANDARD_FACET_FORM_WIDGET]
 		[STANDARD_SLOT_FORM_WIDGET]
+		[STANDARD_FACET_FORM_WIDGET]
 		[PAL_FORM_WIDGET]
 		[STANDARD_CLASS_FORM_WIDGET])
 	(default_cls_metaclass ":STANDARD-CLASS")
