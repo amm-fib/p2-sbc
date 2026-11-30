@@ -1,52 +1,58 @@
 ;;; preguntes.clp
-;;; Modul PREGUNTES: fa les preguntes a l'usuari i crea la instancia de Persona.
+;;; Modul PREGUNTES: fa les preguntes a l'usuari i guarda les respostes
+;;; en una instancia de la classe Persona (definida a l'ontologia).
 
-(defmodule PREGUNTES (import MAIN ?ALL) (export ?ALL))
+;;; Un modul es com una "seccio" del programa amb les seves pròpies regles.
+;;; "import MAIN ?ALL" vol dir: puc fer servir tot el que hi ha a MAIN
+;;; (per exemple, la classe Persona de l'ontologia).
+(defmodule PREGUNTES (import MAIN ?ALL))
 
-;;; Pregunta un enter entre ?min i ?max i repeteix fins que sigui valid.
-(deffunction PREGUNTES::pregunta-enter (?text ?min ?max)
-  (printout t ?text " [" ?min "-" ?max "]: ")
-  (bind ?r (read))
-  (while (or (not (integerp ?r)) (< ?r ?min) (> ?r ?max)) do
-    (if (eq ?r EOF) then
-      (printout t crlf "Entrada tancada. Sortint." crlf)
-      (exit))
-    (printout t "Valor no valid. " ?text " [" ?min "-" ?max "]: ")
-    (bind ?r (read)))
-  ?r)
-
-;;; Pregunta una opcio d'una llista de simbols i repeteix fins que sigui valida.
-(deffunction PREGUNTES::pregunta-opcio (?text $?opcions)
-  (printout t ?text " (" (implode$ ?opcions) "): ")
-  (bind ?r (read))
-  (while (not (member$ ?r ?opcions)) do
-    (if (eq ?r EOF) then
-      (printout t crlf "Entrada tancada. Sortint." crlf)
-      (exit))
-    (printout t "Opcio no valida. " ?text " (" (implode$ ?opcions) "): ")
-    (bind ?r (read)))
-  ?r)
-
-;;; Fa les preguntes, i crea la Persona. Les malalties es pregunten una a una
-;;; a partir de les instancies de Malaltia que hi ha a l'ontologia.
+;;; Una regla te dues parts, separades per "=>":
+;;;   a l'esquerra, les condicions ("si passa aixo...")
+;;;   a la dreta, les accions ("...fes aixo").
+;;; Aquesta regla no te condicions, per tant s'executa sempre, una vegada.
 (defrule PREGUNTES::demanar-dades
   =>
-  (printout t "--- Dades de la persona ---" crlf)
-  (bind ?edat (pregunta-enter "Quina edat tens?" 65 120))
-  (bind ?nivell (pregunta-opcio "Quin es el teu nivell de condicio fisica?" baix mitja alt))
-  (bind ?dies (pregunta-enter "Quants dies a la setmana pots fer exercici?" 3 7))
+
+  ;; (printout t ...) escriu per pantalla.
+  ;; (read) espera que l'usuari escrigui una paraula o un numero.
+  ;; (bind ?x ...) guarda el valor en una variable anomenada ?x.
+  (printout t "Quina edat tens? (65 o mes) ")
+  (bind ?edat (read))
+
+  (printout t "Quin nivell de condicio fisica tens? (baix, mitja o alt) ")
+  (bind ?nivell (read))
+
+  (printout t "Quants dies a la setmana pots fer exercici? (de 3 a 7) ")
+  (bind ?dies (read))
+
+  (printout t "Tens hipertensio? (si o no) ")
+  (bind ?hipertensio (read))
+
+  (printout t "Tens osteoporosi? (si o no) ")
+  (bind ?osteoporosi (read))
+
+  (printout t "Tens artrosi? (si o no) ")
+  (bind ?artrosi (read))
+
+  ;; Preparem la llista de malalties, que comença buida: (create$) = llista buida.
   (bind ?malalties (create$))
-  (bind ?totes (find-all-instances ((?m Malaltia)) TRUE))
-  (progn$ (?m ?totes)
-    (bind ?r (pregunta-opcio (str-cat "Tens " (send ?m get-nom) "?") si no))
-    (if (eq ?r si) then
-      (bind ?malalties (create$ ?malalties (instance-name ?m)))))
+
+  ;; Si la resposta ha estat "si", afegim la malaltia a la llista.
+  ;; [hipertensio] es el nom de la instancia que hi ha a l'ontologia (.pins).
+  (if (eq ?hipertensio si) then
+    (bind ?malalties (create$ ?malalties [hipertensio])))
+  (if (eq ?osteoporosi si) then
+    (bind ?malalties (create$ ?malalties [osteoporosi])))
+  (if (eq ?artrosi si) then
+    (bind ?malalties (create$ ?malalties [artrosi])))
+
+  ;; Creem la persona amb totes les respostes.
+  ;; Es com fer "new Persona(...)" en Java: una instancia nova de la classe.
   (make-instance persona of Persona
     (edat ?edat)
     (nivell ?nivell)
     (diesDisponibles ?dies)
     (malalties ?malalties))
-  (printout t crlf "Dades registrades: edat " ?edat ", nivell " ?nivell
-            ", " ?dies " dies, malalties: "
-            (if (= (length$ ?malalties) 0) then "cap" else (implode$ ?malalties))
-            crlf))
+
+  (printout t crlf "Gracies! Dades guardades." crlf))
