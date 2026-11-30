@@ -1,4 +1,4 @@
-; Mon Nov 30 13:34:50 CET 2026
+; Mon Nov 30 14:06:41 CET 2026
 ; 
 ;+ (version "3.5")
 ;+ (build "Build 660")
@@ -30,6 +30,11 @@
 		(allowed-values A B C D)
 ;+		(cardinality 0 1)
 		(create-accessor read-write))
+	(single-slot activitatHabitual
+		(type SYMBOL)
+		(allowed-values Sedentari ocasional Habitual)
+;+		(cardinality 0 1)
+		(create-accessor read-write))
 	(single-slot capacitat
 		(type SYMBOL)
 		(allowed-values resistencia forca equilibri flexibilitat)
@@ -43,6 +48,10 @@
 	(single-slot nivell
 		(type SYMBOL)
 		(allowed-values baix mitja alt)
+;+		(cardinality 0 1)
+		(create-accessor read-write))
+	(single-slot ontologia_Class1
+		(type STRING)
 ;+		(cardinality 0 1)
 		(create-accessor read-write))
 	(single-slot fcRepos
@@ -77,14 +86,19 @@
 		(range 65 120)
 ;+		(cardinality 0 1)
 		(create-accessor read-write))
-	(single-slot dificultat
+	(single-slot tempsDisponible
 		(type INTEGER)
-		(range 1 3)
+		(range 30 90)
 ;+		(cardinality 0 1)
 		(create-accessor read-write))
 	(multislot malalties
 		(type INSTANCE)
 ;+		(allowed-classes Malaltia)
+		(create-accessor read-write))
+	(single-slot dificultat
+		(type INTEGER)
+		(range 1 3)
+;+		(cardinality 0 1)
 		(create-accessor read-write))
 	(single-slot dia
 		(type INTEGER)
@@ -115,13 +129,13 @@
 		(type SYMBOL)
 		(allowed-values escalfament principal tornada)
 		(create-accessor read-write))
-	(single-slot nom
-		(type STRING)
-;+		(cardinality 0 1)
-		(create-accessor read-write))
 	(single-slot capacitat
 		(type SYMBOL)
 		(allowed-values resistencia forca equilibri flexibilitat)
+;+		(cardinality 0 1)
+		(create-accessor read-write))
+	(single-slot nom
+		(type STRING)
 ;+		(cardinality 0 1)
 		(create-accessor read-write))
 	(single-slot duradaMin
@@ -142,14 +156,14 @@
 (defclass Part "Bloc d'una sessió (escalfament, part principal o tornada a la calma), amb la seva durada i els exercicis que inclou"
 	(is-a USER)
 	(role concrete)
-	(single-slot duradaMin
-		(type INTEGER)
-		(range 1 90)
-;+		(cardinality 0 1)
-		(create-accessor read-write))
 	(single-slot tipus
 		(type SYMBOL)
 		(allowed-values escalfament principal tornada)
+;+		(cardinality 0 1)
+		(create-accessor read-write))
+	(single-slot duradaMin
+		(type INTEGER)
+		(range 1 90)
 ;+		(cardinality 0 1)
 		(create-accessor read-write))
 	(multislot exercicis
@@ -160,14 +174,14 @@
 (defclass Sessio "Sessió diària del programa, formada per escalfament, part principal i tornada a la calma"
 	(is-a USER)
 	(role concrete)
-	(single-slot dia
-		(type INTEGER)
-		(range 1 7)
-;+		(cardinality 0 1)
-		(create-accessor read-write))
 	(single-slot tipusSessio
 		(type SYMBOL)
 		(allowed-values A B C D)
+;+		(cardinality 0 1)
+		(create-accessor read-write))
+	(single-slot dia
+		(type INTEGER)
+		(range 1 7)
 ;+		(cardinality 0 1)
 		(create-accessor read-write))
 	(multislot parts
@@ -178,6 +192,11 @@
 (defclass Persona "Persona gran (65 o més anys) per a la qual es genera el programa, amb el seu nivell, disponibilitat i malalties"
 	(is-a USER)
 	(role concrete)
+	(single-slot activitatHabitual
+		(type SYMBOL)
+		(allowed-values Sedentari ocasional Habitual)
+;+		(cardinality 0 1)
+		(create-accessor read-write))
 	(single-slot diesDisponibles
 		(type INTEGER)
 		(range 3 7)
@@ -191,6 +210,11 @@
 	(single-slot edat
 		(type INTEGER)
 		(range 65 120)
+;+		(cardinality 0 1)
+		(create-accessor read-write))
+	(single-slot tempsDisponible
+		(type INTEGER)
+		(range 30 90)
 ;+		(cardinality 0 1)
 		(create-accessor read-write))
 	(single-slot fcRepos

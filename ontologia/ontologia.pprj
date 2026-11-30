@@ -1,4 +1,4 @@
-; Mon Nov 30 13:34:50 CET 2026
+; Mon Nov 30 14:06:41 CET 2026
 ; 
 ;+ (version "3.5")
 ;+ (build "Build 660")
@@ -63,7 +63,7 @@
 
 	(widget_class_name "edu.stanford.smi.protege.widget.InstancesTab"))
 
-([KB_116123_Class0] of  Map
+([KB_101154_Class0] of  Map
 )
 
 ([KB_192265_Class0] of  String
@@ -506,13 +506,13 @@
 
 ([ontologia_ProjectKB_Class76] of  String
 
-	(name ":META-CLASS")
-	(string_value "%3ANAME"))
+	(name ":PAL-CONSTRAINT")
+	(string_value "%3APAL-NAME"))
 
 ([ontologia_ProjectKB_Class77] of  String
 
-	(name ":PAL-CONSTRAINT")
-	(string_value "%3APAL-NAME"))
+	(name ":META-CLASS")
+	(string_value "%3ANAME"))
 
 ([ontologia_ProjectKB_Class8] of  Property_List
 )
@@ -601,8 +601,8 @@
 	(browser_slot_names [BROWSER_SLOT_NAMES])
 	(customized_instance_widgets
 		[INSTANCE_ANNOTATION_FORM_WIDGET]
-		[STANDARD_FACET_FORM_WIDGET]
 		[STANDARD_SLOT_FORM_WIDGET]
+		[STANDARD_FACET_FORM_WIDGET]
 		[PAL_FORM_WIDGET]
 		[STANDARD_CLASS_FORM_WIDGET])
 	(default_cls_metaclass ":STANDARD-CLASS")
