@@ -32,7 +32,23 @@
 
 ;;; 3. REGLES DE PRIORITZACIO DE CAPACITATS
 
-;;; Pendent de definir segons els criteris experts.
+(defrule CLASSIFICACIO::prioritzar-capacitats-baixa
+   (perfil (forma-fisica baixa))
+   =>
+   (assert (capacitats-prioritaries equilibri forca))
+)
+
+(defrule CLASSIFICACIO::prioritzar-capacitats-mitjana
+   (perfil (forma-fisica mitjana))
+   =>
+   (assert (capacitats-prioritaries resistencia forca))
+)
+
+(defrule CLASSIFICACIO::prioritzar-capacitats-alta
+   (perfil (forma-fisica alta))
+   =>
+   (assert (capacitats-prioritaries resistencia forca equilibri flexibilitat))
+)
 
 
 ;;; 4. REGLES DE CLASSIFICACIO ADDICIONALS
@@ -47,9 +63,11 @@
 (defrule CLASSIFICACIO::mostrar-classificacio
    (declare (salience -10))
    (intensitat-recomanada ?intensitat)
+   (capacitats-prioritaries $?capacitats)
    =>
    (printout t crlf
       "===== CLASSIFICACIO =====" crlf
       "Intensitat recomanada: " ?intensitat crlf
+      "Capacitats prioritaries: " (implode$ ?capacitats) crlf
       "=========================" crlf)
 )
