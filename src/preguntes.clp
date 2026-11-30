@@ -1,58 +1,115 @@
-;;; preguntes.clp
-;;; Modul PREGUNTES: fa les preguntes a l'usuari i guarda les respostes
-;;; en una instancia de la classe Persona (definida a l'ontologia).
+;;; ============================================================
+;;; Modul PREGUNTES
+;;; Recull i valida les dades de l'usuari.
+;;; Guarda les respostes en una instancia de Persona.
+;;; ============================================================
 
-;;; Un modul es com una "seccio" del programa amb les seves pròpies regles.
-;;; "import MAIN ?ALL" vol dir: puc fer servir tot el que hi ha a MAIN
-;;; (per exemple, la classe Persona de l'ontologia).
 (defmodule PREGUNTES (import MAIN ?ALL))
 
-;;; Una regla te dues parts, separades per "=>":
-;;;   a l'esquerra, les condicions ("si passa aixo...")
-;;;   a la dreta, les accions ("...fes aixo").
-;;; Aquesta regla no te condicions, per tant s'executa sempre, una vegada.
+
+;;; Llegeix un enter dins d'un interval.
+(deffunction PREGUNTES::llegir-enter (?min ?max)
+   (bind ?valor (read))
+
+   (while (or (not (integerp ?valor))
+              (< ?valor ?min)
+              (> ?valor ?max)) do
+      (printout t "Valor invalid. Introdueix un enter entre "
+                  ?min " i " ?max ": ")
+      (bind ?valor (read))
+   )
+
+   (return ?valor)
+)
+
+
+;;; Llegeix una resposta si/no.
+(deffunction PREGUNTES::llegir-si-no ()
+   (bind ?valor (read))
+
+   (while (and (neq ?valor si) (neq ?valor no)) do
+      (printout t "Resposta invalida. Introdueix si o no: ")
+      (bind ?valor (read))
+   )
+
+   (return ?valor)
+)
+
+
+;;; Pregunta les dades i crea la instancia de Persona.
 (defrule PREGUNTES::demanar-dades
-  =>
+   =>
+   (printout t crlf "===== QUESTIONARI =====" crlf)
 
-  ;; (printout t ...) escriu per pantalla.
-  ;; (read) espera que l'usuari escrigui una paraula o un numero.
-  ;; (bind ?x ...) guarda el valor en una variable anomenada ?x.
-  (printout t "Quina edat tens? (65 o mes) ")
-  (bind ?edat (read))
+   ; 1. Edat
+   (printout t crlf "1. Quina edat tens? (65-120): ")
+   (bind ?edat (llegir-enter 65 120))
 
-  (printout t "Quin nivell de condicio fisica tens? (baix, mitja o alt) ")
-  (bind ?nivell (read))
+   ; 2. Activitat habitual
+   (printout t crlf
+      "2. Amb quina frequencia fas activitat fisica?" crlf
+      "   1. Sedentari" crlf
+      "   2. Ocasional (1-2 dies/setmana)" crlf
+      "   3. Habitual (3 o mes dies/setmana)" crlf
+      "Opcio: ")
 
-  (printout t "Quants dies a la setmana pots fer exercici? (de 3 a 7) ")
-  (bind ?dies (read))
+   (bind ?opcio (llegir-enter 1 3))
+   (bind ?activitat (nth$ ?opcio
+      (create$ sedentari ocasional habitual)))
 
-  (printout t "Tens hipertensio? (si o no) ")
-  (bind ?hipertensio (read))
+   ; 3. Nivell de condicio fisica
+   (printout t crlf
+      "3. Quin nivell de condicio fisica tens?" crlf
+      "   1. Baix" crlf
+      "   2. Mitja" crlf
+      "   3. Alt" crlf
+      "Opcio: ")
 
-  (printout t "Tens osteoporosi? (si o no) ")
-  (bind ?osteoporosi (read))
+   (bind ?opcio (llegir-enter 1 3))
+   (bind ?nivell (nth$ ?opcio
+      (create$ baix mitja alt)))
 
-  (printout t "Tens artrosi? (si o no) ")
-  (bind ?artrosi (read))
+   ; 4. Malalties
+   (printout t crlf
+      "4. Tens alguna d'aquestes malalties diagnosticades?"
+      crlf)
 
-  ;; Preparem la llista de malalties, que comença buida: (create$) = llista buida.
-  (bind ?malalties (create$))
+   (bind ?malalties (create$))
 
-  ;; Si la resposta ha estat "si", afegim la malaltia a la llista.
-  ;; [hipertensio] es el nom de la instancia que hi ha a l'ontologia (.pins).
-  (if (eq ?hipertensio si) then
-    (bind ?malalties (create$ ?malalties [hipertensio])))
-  (if (eq ?osteoporosi si) then
-    (bind ?malalties (create$ ?malalties [osteoporosi])))
-  (if (eq ?artrosi si) then
-    (bind ?malalties (create$ ?malalties [artrosi])))
+   (printout t "   Hipertensio? (si/no): ")
+   (if (eq (llegir-si-no) si) then
+      (bind ?malalties
+         (create$ ?malalties [hipertensio])))
 
-  ;; Creem la persona amb totes les respostes.
-  ;; Es com fer "new Persona(...)" en Java: una instancia nova de la classe.
-  (make-instance persona of Persona
-    (edat ?edat)
-    (nivell ?nivell)
-    (diesDisponibles ?dies)
-    (malalties ?malalties))
+   (printout t "   Artrosi? (si/no): ")
+   (if (eq (llegir-si-no) si) then
+      (bind ?malalties
+         (create$ ?malalties [artrosi])))
 
-  (printout t crlf "Gracies! Dades guardades." crlf))
+   (printout t "   Osteoporosi? (si/no): ")
+   (if (eq (llegir-si-no) si) then
+      (bind ?malalties
+         (create$ ?malalties [osteoporosi])))
+
+   ; 5. Dies disponibles
+   (printout t crlf
+      "5. Quants dies a la setmana pots fer exercici? (3-7): ")
+   (bind ?dies (llegir-enter 3 7))
+
+   ; 6. Temps disponible
+   (printout t crlf
+      "6. De quant temps disposes per sessio? (30-90 minuts): ")
+   (bind ?temps (llegir-enter 30 90))
+
+   ; Creacio de la persona
+   (make-instance persona of Persona
+      (edat ?edat)
+      (activitatHabitual ?activitat)
+      (nivell ?nivell)
+      (malalties ?malalties)
+      (diesDisponibles ?dies)
+      (tempsDisponible ?temps)
+   )
+
+   (printout t crlf "Dades registrades correctament!" crlf)
+)
