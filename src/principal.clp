@@ -9,8 +9,12 @@
 ;;; Carregar l'ontologia
 (load "ontologia/ontologia_clips.pont")
 
-;;; Carregar el modul de preguntes
+;;; Carregar les plantilles dels fets de treball (perfil...)
+(load "coneixement/coneixement.clp")
+
+;;; Carregar els moduls
 (load "src/preguntes.clp")
+(load "src/abstraccio.clp")
 
 ;;; Inicialitzar l'entorn
 (reset)
@@ -18,6 +22,6 @@
 ;;; Carregar les instancies de l'ontologia
 (load-instances "ontologia/ontologia.pins")
 
-;;; Executar el questionari
-(focus PREGUNTES)
+;;; Executar els moduls en ordre (es van afegint amb els prototips)
+(focus PREGUNTES ABSTRACCIO)
 (run)
