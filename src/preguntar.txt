@@ -16,11 +16,7 @@
    b) Dificultats lleus
    c) Dificultats importants
 
-4. Has patit alguna caiguda durant l'ultim any?
-   a) Si
-   b) No
-
-5. Tens alguna d'aquestes malalties diagnosticades?
+4. Tens alguna d'aquestes malalties diagnosticades?
    a) Hipertensio
    b) Artrosi
    c) Osteoporosi
@@ -28,11 +24,8 @@
 
    Es permet seleccionar mes d'una malaltia.
 
-6. Quants dies a la setmana pots fer exercici?
+5. Quants dies a la setmana pots fer exercici?
    Resposta: Nombre enter entre 3 i 7.
 
-7. De quant temps disposes per sessio?
-   a) 0-30 minuts
-   b) 30-45 minuts
-   c) 45-60 minuts
-   d) 60-90+ minuts
+6. De quant temps disposes per sessio?+
+   Resposta: Nombre enter entre 30 i 90
