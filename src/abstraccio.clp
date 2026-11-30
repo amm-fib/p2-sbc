@@ -1,30 +1,5 @@
-;;; ============================================================
-;;; Modul ABSTRACCIO
-;;; Subproblema 2 (classificacio heuristica): ABSTRACCIO DE DADES.
-;;;
-;;; Passa de les dades concretes de la Persona (edat, activitat
-;;; habitual, nivell, malalties, temps) a un PERFIL qualitatiu
-;;; (deftemplate perfil, definit a coneixement/coneixement.clp).
-;;;
-;;; Aquest modul NOMES DESCRIU la persona. No decideix el programa:
-;;; aixo es feina de CLASSIFICACIO.
-;;;
-;;; Cada regla omple un sol slot del perfil i comprova que encara
-;;; esta "desconegut", de manera que cada regla es dispara una sola
-;;; vegada. Hi ha regles encadenades (fragilitat) que fan servir
-;;; el resultat d'altres regles d'abstraccio.
-;;;
-;;; FONTS: els llindars marcats com a [CRITERI PROPI] encara s'han de
-;;; validar amb els documents d'experts o l'entrevista amb l'LLM, i
-;;; s'han de justificar a la memoria.
-;;; ============================================================
-
 (defmodule ABSTRACCIO (import MAIN ?ALL))
 
-
-;;; ------------------------------------------------------------
-;;; 0. Inicialitzacio
-;;; ------------------------------------------------------------
 
 ;;; Crea el perfil buit (tots els slots "desconegut") quan ja
 ;;; existeix la Persona creada pel modul PREGUNTES.
@@ -35,11 +10,7 @@
    (assert (perfil)))
 
 
-;;; ------------------------------------------------------------
-;;; 1. Grup d'edat  (Persona.edat -> perfil.grup-edat)
-;;; Classificacio habitual en gerontologia: 65-74, 75-84 i 85+.
-;;; [CRITERI PROPI / coneixement general] -> citar font a la memoria.
-;;; ------------------------------------------------------------
+;;; Definicions dels grups d'edat
 
 (defrule ABSTRACCIO::grup-edat-jove-gran
    (object (is-a Persona) (edat ?e&:(< ?e 75)))
@@ -60,19 +31,7 @@
    (modify ?p (grup-edat molt-gran)))
 
 
-;;; ------------------------------------------------------------
-;;; 2. Forma fisica  (activitatHabitual + nivell -> forma-fisica)
-;;; Es combinen la frequencia d'activitat i la condicio fisica que
-;;; declara la persona. Davant de respostes contradictories (p.ex.
-;;; sedentari pero nivell alt) es tria l'opcio PRUDENT (la mes baixa).
-;;;
-;;;                 nivell:  baix     mitja    alt
-;;;    sedentari             baixa    baixa    mitjana
-;;;    ocasional             baixa    mitjana  mitjana
-;;;    habitual              mitjana  mitjana  alta
-;;;
-;;; [CRITERI PROPI] -> validar amb Ay. Madrid cap. 4 i l'LLM.
-;;; ------------------------------------------------------------
+;;; Definicions de la forma fisica
 
 (defrule ABSTRACCIO::forma-fisica-baixa
    (or (object (is-a Persona) (activitatHabitual sedentari)

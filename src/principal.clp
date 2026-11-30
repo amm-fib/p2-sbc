@@ -1,8 +1,3 @@
-;;; ============================================================
-;;; Sistema de recomanacio d'exercici fisic per a gent gran
-;;; Fitxer principal del sistema
-;;; ============================================================
-
 ;;; Netejar l'entorn
 (clear)
 

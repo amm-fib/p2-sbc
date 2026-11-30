@@ -1,9 +1,3 @@
-;;; ============================================================
-;;; Modul PREGUNTES
-;;; Recull i valida les dades de l'usuari.
-;;; Guarda les respostes en una instancia de Persona.
-;;; ============================================================
-
 (defmodule PREGUNTES (import MAIN ?ALL))
 
 

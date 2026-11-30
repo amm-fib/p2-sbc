@@ -1,14 +1,7 @@
-;;; ============================================================
-;;; Modul SORTIDA
-;;; Mostra els resultats del sistema expert
-;;; ============================================================
-
 (defmodule SORTIDA (import MAIN ?ALL))
 
 
-;;; ------------------------------------------------------------
-;;; Mostrar el resultat del primer prototip
-;;; ------------------------------------------------------------
+;;; Mostra el resultat (primer prototip)
 
 (defrule SORTIDA::mostrar-resultats
    (intensitat-recomanada (valor ?intensitat))
