@@ -1,0 +1,42 @@
+# Arxius comprimits
+*.zip
+*.tar
+*.tar.gz
+*.rar
+*.7z
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# IntelliJ IDEA i IDEs de JetBrains
+.idea/
+*.iml
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+*~
+\#*\#
+
+# Arxius temporals del sistema
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+
+# Python (si s'utilitza per a scripts auxiliars)
+__pycache__/
+*.pyc
+.venv/
+
+# Arxius de registre
+*.log
