@@ -75,3 +75,11 @@
    (multislot exercicis
       (type INSTANCE-ADDRESS))
 )
+
+;;; Resultat de la construccio de la sessio
+
+(deftemplate MAIN::resultat-sessio
+   (slot estat
+      (type SYMBOL)
+      (allowed-symbols correcta insuficient))
+)

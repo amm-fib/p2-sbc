@@ -129,21 +129,3 @@
    =>
    (modify ?p (restriccions ?r ?flag)))
 
-
-;;; ------------------------------------------------------------
-;;; 6. Traca: mostra el perfil un cop acabada l'abstraccio.
-;;; Salience baixa: s'executa quan ja no queda cap altra regla.
-;;; Util per provar el prototip; es pot treure a la versio final.
-;;; ------------------------------------------------------------
-
-(defrule ABSTRACCIO::mostrar-perfil
-   (declare (salience -10))
-   (perfil (grup-edat ?g) (forma-fisica ?f) (fragilitat ?fr)
-           (franja-temps ?t) (restriccions $?r))
-   =>
-   (printout t crlf "===== PERFIL ABSTRACTE =====" crlf
-               "Grup d'edat:   " ?g crlf
-               "Forma fisica:  " ?f crlf
-               "Fragilitat:    " ?fr crlf
-               "Franja temps:  " ?t crlf
-               "Restriccions:  " (implode$ ?r) crlf))
