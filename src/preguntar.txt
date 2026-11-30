@@ -1,0 +1,38 @@
+1. Quina edat tens?
+   Resposta: Nombre enter igual o superior a 65.
+
+2. Amb quina frequencia fas activitat fisica?
+   a) Sedentari (no faig exercici habitualment)
+   b) Ocasional (1-2 dies per setmana)
+   c) Habitual (3 o mes dies per setmana)
+
+3. Quin nivell de condicio fisica tens?
+   a) Baix (em costa fer exercici intens)
+   b) Mitja (puc fer exercici intens amb control)
+   c) Alt (faig exercici intens de manera habitual)
+
+3. Tens dificultats per caminar o desplacar-te?
+   a) Cap dificultat
+   b) Dificultats lleus
+   c) Dificultats importants
+
+4. Has patit alguna caiguda durant l'ultim any?
+   a) Si
+   b) No
+
+5. Tens alguna d'aquestes malalties diagnosticades?
+   a) Hipertensio
+   b) Artrosi
+   c) Osteoporosi
+   d) Cap de les anteriors
+
+   Es permet seleccionar mes d'una malaltia.
+
+6. Quants dies a la setmana pots fer exercici?
+   Resposta: Nombre enter entre 3 i 7.
+
+7. De quant temps disposes per sessio?
+   a) 0-30 minuts
+   b) 30-45 minuts
+   c) 45-60 minuts
+   d) 60-90+ minuts
