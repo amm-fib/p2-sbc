@@ -16,6 +16,7 @@
 (load "src/preguntes.clp")
 (load "src/abstraccio.clp")
 (load "src/classificacio.clp")
+(load "src/refinament.clp")
 
 ;;; Inicialitzar l'entorn
 (reset)
@@ -24,6 +25,6 @@
 (load-instances "ontologia/ontologia.pins")
 
 ;;; Executar els moduls en ordre (es van afegint amb els prototips)
-(focus PREGUNTES ABSTRACCIO CLASSIFICACIO)
+(focus PREGUNTES ABSTRACCIO CLASSIFICACIO REFINAMENT)
 (run)
 (exit)

@@ -14,19 +14,19 @@
 (defrule CLASSIFICACIO::classificar-nivell-baix
    (perfil (forma-fisica baixa))
    =>
-   (assert (intensitat-recomanada baixa))
+   (assert (intensitat-recomanada (valor baixa)))
 )
 
 (defrule CLASSIFICACIO::classificar-nivell-mitja
    (perfil (forma-fisica mitjana))
    =>
-   (assert (intensitat-recomanada moderada))
+   (assert (intensitat-recomanada (valor moderada)))
 )
 
 (defrule CLASSIFICACIO::classificar-nivell-alt
    (perfil (forma-fisica alta))
    =>
-   (assert (intensitat-recomanada alta))
+   (assert (intensitat-recomanada (valor alta)))
 )
 
 
@@ -35,19 +35,19 @@
 (defrule CLASSIFICACIO::prioritzar-capacitats-baixa
    (perfil (forma-fisica baixa))
    =>
-   (assert (capacitats-prioritaries equilibri forca))
+   (assert (capacitats-prioritaries (capacitats equilibri forca)))
 )
 
 (defrule CLASSIFICACIO::prioritzar-capacitats-mitjana
    (perfil (forma-fisica mitjana))
    =>
-   (assert (capacitats-prioritaries resistencia forca))
+   (assert (capacitats-prioritaries (capacitats resistencia forca)))
 )
 
 (defrule CLASSIFICACIO::prioritzar-capacitats-alta
    (perfil (forma-fisica alta))
    =>
-   (assert (capacitats-prioritaries resistencia forca equilibri flexibilitat))
+   (assert (capacitats-prioritaries (capacitats resistencia forca equilibri flexibilitat)))
 )
 
 
@@ -62,8 +62,8 @@
 
 (defrule CLASSIFICACIO::mostrar-classificacio
    (declare (salience -10))
-   (intensitat-recomanada ?intensitat)
-   (capacitats-prioritaries $?capacitats)
+   (intensitat-recomanada (valor ?intensitat))
+   (capacitats-prioritaries (capacitats $?capacitats))
    =>
    (printout t crlf
       "===== CLASSIFICACIO =====" crlf

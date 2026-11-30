@@ -51,3 +51,20 @@
    (multislot restriccions
       (type SYMBOL)
       (default (create$))))
+
+
+;;; ------------------------------------------------------------
+;;; RESULTATS DE CLASSIFICACIO
+;;; ------------------------------------------------------------
+
+(deftemplate MAIN::intensitat-recomanada
+   (slot valor
+      (type SYMBOL)
+      (allowed-symbols baixa moderada alta))
+)
+
+(deftemplate MAIN::capacitats-prioritaries
+   (multislot capacitats
+      (type SYMBOL)
+      (allowed-symbols resistencia forca equilibri flexibilitat))
+)
