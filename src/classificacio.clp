@@ -1,6 +1,9 @@
 (defmodule CLASSIFICACIO (import MAIN ?ALL))
 
 
+;;; Hem simplificat la classificacio a tres nivells
+;;; Les prioritats son provisionals i les revisarem amb les guies
+
 ;;; Classificacio del nivell
 
 (defrule CLASSIFICACIO::classificar-nivell-baix

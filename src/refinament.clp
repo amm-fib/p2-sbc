@@ -80,7 +80,8 @@
 )
 
 
-;;; Triar un exercici aleatori d'una part
+;;; De moment triar un exercici aleatori d'una part
+;;; A millorar
 
 (deffunction REFINAMENT::triar-exercici
    (?exercicis ?tipus ?exclosos)

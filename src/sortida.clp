@@ -7,7 +7,7 @@
    (resultat-sessio (estat correcta))
    =>
    (printout t crlf
-      "===== SESSIO GENERADA =====" crlf
+      "===== EL TEU PLA D'AVUI =====" crlf
       "Dia: 1" crlf)
 
    (bind ?sessio [sessio-1])
@@ -38,7 +38,7 @@
    (resultat-sessio (estat insuficient))
    =>
    (printout t crlf
-      "No s'ha pogut generar una sessio completa "
-      "amb els exercicis compatibles disponibles."
+      "Amb aquests exercicis no es pot muntar "
+      "una sessio completa i correcta."
       crlf)
 )
