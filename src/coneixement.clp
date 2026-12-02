@@ -1,24 +1,5 @@
-;;; ============================================================
-;;; coneixement.clp
-;;; Plantilles (deftemplates) dels fets de treball del raonament.
-;;;
-;;; Les dades del domini (Persona, Malaltia, Exercici...) son objectes
-;;; de l'ontologia. Aqui hi ha els fets que el sistema DEDUEIX mentre
-;;; raona. Es defineixen a MAIN (que exporta ?ALL) perque tots els
-;;; moduls els puguin llegir i modificar.
-;;; ============================================================
-
-
-;;; ------------------------------------------------------------
 ;;; PERFIL ABSTRACTE de la persona
-;;; Resultat del subproblema d'ABSTRACCIO: descriu la persona amb
-;;; conceptes qualitatius a partir de les dades concretes del
-;;; questionari. El fa servir CLASSIFICACIO per triar el programa.
-;;;
-;;; Tots els slots comencen a "desconegut"; cada regla d'abstraccio
-;;; omple un slot. Aixo permet saber que queda per deduir i encadenar
-;;; regles (una regla pot dependre d'un slot omplert per una altra).
-;;; ------------------------------------------------------------
+;;; Resultat del subproblema d'ABSTRACCIO. Tots els slots comencen a "desconegut"
 (deftemplate MAIN::perfil
    ;; Grup d'edat (a partir de Persona.edat)
    (slot grup-edat
@@ -53,9 +34,7 @@
       (default (create$))))
 
 
-;;; ------------------------------------------------------------
-;;; RESULTATS DE CLASSIFICACIO
-;;; ------------------------------------------------------------
+;;; Resultats classificacio
 
 (deftemplate MAIN::intensitat-recomanada
    (slot valor

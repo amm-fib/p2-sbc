@@ -20,7 +20,7 @@
 ;;; Carregar les instancies de l'ontologia
 (load-instances "ontologia/ontologia.pins")
 
-;;; Executar els moduls en ordre (es van afegint amb els prototips)
+;;; Executar els moduls en ordre
 (focus PREGUNTES ABSTRACCIO CLASSIFICACIO REFINAMENT SORTIDA)
 (run)
 (exit)

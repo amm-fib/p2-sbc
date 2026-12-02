@@ -60,16 +60,7 @@
    (modify ?p (forma-fisica alta)))
 
 
-;;; ------------------------------------------------------------
-;;; 3. Fragilitat  (grup-edat + forma-fisica -> fragilitat)
-;;; REGLA ENCADENADA: no mira la Persona sino el que ja han deduit
-;;; les regles dels apartats 1 i 2.
-;;; Una persona molt gran amb forma fisica baixa es considera fragil.
-;;; [CRITERI PROPI] -> validar amb "Ejercicio fisico es salud" cap. 2
-;;; (Envejecimiento y fragilidad).
-;;; PENDENT: quan el questionari pregunti per caigudes i mobilitat,
-;;; afegir-les com a condicions de fragilitat.
-;;; ------------------------------------------------------------
+;;; Definicions de fragilitat
 
 (defrule ABSTRACCIO::fragilitat-si
    ?p <- (perfil (grup-edat molt-gran)
@@ -87,11 +78,7 @@
    (modify ?p (fragilitat no)))
 
 
-;;; ------------------------------------------------------------
-;;; 4. Franja de temps  (tempsDisponible -> franja-temps)
-;;; L'enunciat fixa sessions de 30 a 90 minuts.
-;;; [CRITERI PROPI] per als talls 45 i 60.
-;;; ------------------------------------------------------------
+;;; Definicions de les franges de temps
 
 (defrule ABSTRACCIO::franja-temps-curta
    (object (is-a Persona) (tempsDisponible ?t&:(< ?t 45)))
@@ -112,15 +99,7 @@
    (modify ?p (franja-temps llarga)))
 
 
-;;; ------------------------------------------------------------
-;;; 5. Restriccions  (malalties -> restriccions)
-;;; Per a cada malaltia de la persona i per a cada flag prohibit
-;;; d'aquella malaltia (Malaltia.flagsProhibits, a l'ontologia),
-;;; l'afegeix a perfil.restriccions si encara no hi es.
-;;; CLIPS dispara la regla una vegada per cada parella
-;;; (malaltia, flag): no cal cap bucle.
-;;; Font: els flagsProhibits de cada malaltia (instancies .pins).
-;;; ------------------------------------------------------------
+;;; Definicio de restriccions
 
 (defrule ABSTRACCIO::afegir-restriccio
    (object (is-a Persona) (malalties $? ?m $?))
@@ -128,4 +107,3 @@
    ?p <- (perfil (restriccions $?r&:(not (member$ ?flag ?r))))
    =>
    (modify ?p (restriccions ?r ?flag)))
-
