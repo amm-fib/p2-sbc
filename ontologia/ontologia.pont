@@ -1,4 +1,4 @@
-; Fri Dec 11 13:28:57 CET 2026
+; Fri Dec 11 13:45:14 CET 2026
 ; 
 ;+ (version "3.5")
 ;+ (build "Build 660")
@@ -21,14 +21,14 @@
 		(type INSTANCE)
 ;+		(allowed-classes Exercici)
 		(create-accessor read-write))
-	(single-slot estatMalalties
-		(type SYMBOL)
-		(allowed-values sense-malalties controlades no-controlades desconegut)
-;+		(cardinality 0 1)
-		(create-accessor read-write))
 	(single-slot ontologia_Class12
 		(type SYMBOL)
 		(allowed-values escalfament principal tornada)
+;+		(cardinality 0 1)
+		(create-accessor read-write))
+	(single-slot estatMalalties
+		(type SYMBOL)
+		(allowed-values sense-malalties controlades no-controlades desconegut)
 ;+		(cardinality 0 1)
 		(create-accessor read-write))
 	(single-slot mobilitat
@@ -60,15 +60,14 @@
 		(allowed-values resistencia forca equilibri flexibilitat)
 ;+		(cardinality 0 1)
 		(create-accessor read-write))
-	(single-slot activitatsAutonomes
-		(type SYMBOL)
-		(allowed-values caminar escales aixecar-cadira)
-;+		(cardinality 0 1)
-		(create-accessor read-write))
 	(single-slot tipus
 		(type SYMBOL)
 		(allowed-values escalfament principal tornada)
 ;+		(cardinality 0 1)
+		(create-accessor read-write))
+	(multislot activitatsAutonomes
+		(type SYMBOL)
+		(allowed-values caminar escales aixecar-cadira)
 		(create-accessor read-write))
 	(single-slot nivell
 		(type SYMBOL)
@@ -104,19 +103,17 @@
 		(allowed-values cap cadira paret persona)
 ;+		(cardinality 0 1)
 		(create-accessor read-write))
-	(single-slot grupsMusculars
+	(multislot grupsMusculars
 		(type SYMBOL)
 		(allowed-values superior inferior tronc)
-;+		(cardinality 0 1)
 		(create-accessor read-write))
 	(multislot objectius
 		(type SYMBOL)
 		(allowed-values forca resistencia equilibri flexibilitat)
 		(create-accessor read-write))
-	(single-slot sintomesAlarma
-		(type INSTANCE)
-;+		(allowed-classes Sintomes)
-;+		(cardinality 0 1)
+	(multislot sintomesAlarma
+		(type SYMBOL)
+		(allowed-values dolor-toracic desmai dispnea-repos malaltia-aguda lesio-recent)
 		(create-accessor read-write))
 	(single-slot diesDisponibles
 		(type INTEGER)
@@ -136,24 +133,24 @@
 		(range 65 120)
 ;+		(cardinality 0 1)
 		(create-accessor read-write))
-	(single-slot posicio
-		(type SYMBOL)
-		(allowed-values assegut dret estirat)
-;+		(cardinality 0 1)
-		(create-accessor read-write))
 	(single-slot tempsDisponible
 		(type INTEGER)
 		(range 30 90)
 ;+		(cardinality 0 1)
 		(create-accessor read-write))
-	(multislot malalties
-		(type INSTANCE)
-;+		(allowed-classes Malaltia)
+	(single-slot posicio
+		(type SYMBOL)
+		(allowed-values assegut dret estirat)
+;+		(cardinality 0 1)
 		(create-accessor read-write))
 	(single-slot dificultat
 		(type INTEGER)
 		(range 1 4)
 ;+		(cardinality 0 1)
+		(create-accessor read-write))
+	(multislot malalties
+		(type INSTANCE)
+;+		(allowed-classes Malaltia)
 		(create-accessor read-write))
 	(single-slot dia
 		(type INTEGER)
@@ -184,23 +181,13 @@
 		(type SYMBOL)
 		(allowed-values escalfament principal tornada)
 		(create-accessor read-write))
-	(single-slot capacitat
-		(type SYMBOL)
-		(allowed-values resistencia forca equilibri flexibilitat)
-;+		(cardinality 0 1)
-		(create-accessor read-write))
 	(single-slot nom
 		(type STRING)
 ;+		(cardinality 0 1)
 		(create-accessor read-write))
-	(single-slot intensitat
+	(single-slot capacitat
 		(type SYMBOL)
-		(allowed-values lleugera moderada elevada)
-;+		(cardinality 0 1)
-		(create-accessor read-write))
-	(single-slot suport
-		(type SYMBOL)
-		(allowed-values cap cadira paret persona)
+		(allowed-values resistencia forca equilibri flexibilitat)
 ;+		(cardinality 0 1)
 		(create-accessor read-write))
 	(single-slot duradaMin
@@ -208,15 +195,24 @@
 		(range 1 90)
 ;+		(cardinality 0 1)
 		(create-accessor read-write))
-	(single-slot grupsMusculars
+	(single-slot suport
 		(type SYMBOL)
-		(allowed-values superior inferior tronc)
+		(allowed-values cap cadira paret persona)
+;+		(cardinality 0 1)
+		(create-accessor read-write))
+	(single-slot intensitat
+		(type SYMBOL)
+		(allowed-values lleugera moderada elevada)
 ;+		(cardinality 0 1)
 		(create-accessor read-write))
 	(single-slot impacte
 		(type SYMBOL)
 		(allowed-values nul baix alt)
 ;+		(cardinality 0 1)
+		(create-accessor read-write))
+	(multislot grupsMusculars
+		(type SYMBOL)
+		(allowed-values superior inferior tronc)
 		(create-accessor read-write))
 	(single-slot posicio
 		(type SYMBOL)
@@ -236,14 +232,14 @@
 (defclass Part "Bloc d'una sessió (escalfament, part principal o tornada a la calma), amb la seva durada i els exercicis que inclou"
 	(is-a USER)
 	(role concrete)
-	(single-slot tipus
-		(type SYMBOL)
-		(allowed-values escalfament principal tornada)
-;+		(cardinality 0 1)
-		(create-accessor read-write))
 	(single-slot duradaMin
 		(type INTEGER)
 		(range 1 90)
+;+		(cardinality 0 1)
+		(create-accessor read-write))
+	(single-slot tipus
+		(type SYMBOL)
+		(allowed-values escalfament principal tornada)
 ;+		(cardinality 0 1)
 		(create-accessor read-write))
 	(multislot exercicis
@@ -254,14 +250,14 @@
 (defclass Sessio "Sessió diària del programa, formada per escalfament, part principal i tornada a la calma"
 	(is-a USER)
 	(role concrete)
-	(single-slot tipusSessio
-		(type SYMBOL)
-		(allowed-values A B C D)
-;+		(cardinality 0 1)
-		(create-accessor read-write))
 	(single-slot dia
 		(type INTEGER)
 		(range 1 7)
+;+		(cardinality 0 1)
+		(create-accessor read-write))
+	(single-slot tipusSessio
+		(type SYMBOL)
+		(allowed-values A B C D)
 ;+		(cardinality 0 1)
 		(create-accessor read-write))
 	(multislot parts
@@ -282,10 +278,9 @@
 		(allowed-values cap una-lleu una-amb-lesio recurrents desconegut)
 ;+		(cardinality 0 1)
 		(create-accessor read-write))
-	(single-slot activitatsAutonomes
+	(multislot activitatsAutonomes
 		(type SYMBOL)
 		(allowed-values caminar escales aixecar-cadira)
-;+		(cardinality 0 1)
 		(create-accessor read-write))
 	(single-slot nivell
 		(type SYMBOL)
@@ -320,10 +315,9 @@
 		(allowed-values normal limitada amb-suport dependent)
 ;+		(cardinality 0 1)
 		(create-accessor read-write))
-	(single-slot sintomesAlarma
-		(type INSTANCE)
-;+		(allowed-classes Sintomes)
-;+		(cardinality 0 1)
+	(multislot sintomesAlarma
+		(type SYMBOL)
+		(allowed-values dolor-toracic desmai dispnea-repos malaltia-aguda lesio-recent)
 		(create-accessor read-write))
 	(single-slot diesDisponibles
 		(type INTEGER)
@@ -349,7 +343,3 @@
 		(type INSTANCE)
 ;+		(allowed-classes Sessio)
 		(create-accessor read-write)))
-
-(defclass Sintomes
-	(is-a USER)
-	(role concrete))

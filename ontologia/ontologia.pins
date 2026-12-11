@@ -1,60 +1,118 @@
-; Fri Dec 11 13:28:57 CET 2026
+; Fri Dec 11 13:45:14 CET 2026
 ; 
 ;+ (version "3.5")
 ;+ (build "Build 660")
+
+([abdominals-cadira] of  Exercici
+
+	(capacitat forca)
+	(dificultat 2)
+	(duradaMin 6)
+	(flagsRisc flexio-tronc)
+	(grupsMusculars tronc)
+	(impacte nul)
+	(intensitat moderada)
+	(nom "Abdominals a la cadira")
+	(part principal)
+	(posicio assegut)
+	(suport cadira))
 
 ([aixecar-cadira] of  Exercici
 
 	(capacitat forca)
 	(dificultat 1)
 	(duradaMin 8)
+	(grupsMusculars inferior tronc)
+	(impacte nul)
+	(intensitat moderada)
 	(nom "Aixecar-se de la cadira")
-	(part principal))
+	(part principal)
+	(posicio assegut)
+	(suport cadira))
 
 ([aquagim] of  Exercici
 
 	(capacitat resistencia)
 	(dificultat 2)
 	(duradaMin 20)
+	(grupsMusculars superior inferior tronc)
+	(impacte nul)
+	(intensitat moderada)
 	(nom "Aquagim")
-	(part principal))
+	(part principal)
+	(posicio dret)
+	(suport cap))
 
 ([artrosi] of  Malaltia
 
 	(flagsProhibits impacte)
 	(nom "Artrosi"))
 
+([ball-suau] of  Exercici
+
+	(capacitat resistencia)
+	(dificultat 2)
+	(duradaMin 15)
+	(flagsRisc caiguda)
+	(grupsMusculars inferior tronc)
+	(impacte baix)
+	(intensitat moderada)
+	(nom "Ball suau")
+	(part principal)
+	(posicio dret)
+	(suport cap))
+
 ([banda-elastica] of  Exercici
 
 	(capacitat forca)
 	(dificultat 2)
 	(duradaMin 10)
+	(grupsMusculars superior)
+	(impacte nul)
+	(intensitat moderada)
 	(nom "Banda elastica")
-	(part principal))
+	(part principal)
+	(posicio assegut)
+	(suport cadira))
 
 ([bicicleta-estatica] of  Exercici
 
 	(capacitat resistencia)
 	(dificultat 1)
 	(duradaMin 15)
+	(grupsMusculars inferior)
+	(impacte nul)
+	(intensitat moderada)
 	(nom "Bicicleta estatica")
-	(part principal))
+	(part principal)
+	(posicio assegut)
+	(suport cap))
 
 ([caminar] of  Exercici
 
 	(capacitat resistencia)
 	(dificultat 1)
 	(duradaMin 10)
+	(grupsMusculars inferior)
+	(impacte nul)
+	(intensitat lleugera)
 	(nom "Caminar")
-	(part escalfament principal tornada))
+	(part escalfament principal tornada)
+	(posicio dret)
+	(suport cap))
 
 ([caminar-rapid] of  Exercici
 
 	(capacitat resistencia)
 	(dificultat 2)
 	(duradaMin 15)
+	(grupsMusculars inferior)
+	(impacte baix)
+	(intensitat moderada)
 	(nom "Caminar rapid")
-	(part principal))
+	(part principal)
+	(posicio dret)
+	(suport cap))
 
 ([caminar-talons] of  Exercici
 
@@ -62,8 +120,13 @@
 	(dificultat 1)
 	(duradaMin 5)
 	(flagsRisc caiguda)
+	(grupsMusculars inferior)
+	(impacte nul)
+	(intensitat lleugera)
 	(nom "Caminar de talons")
-	(part principal))
+	(part principal)
+	(posicio dret)
+	(suport cadira))
 
 ([caminar-tandem] of  Exercici
 
@@ -71,53 +134,321 @@
 	(dificultat 2)
 	(duradaMin 5)
 	(flagsRisc caiguda)
+	(grupsMusculars inferior)
+	(impacte nul)
+	(intensitat lleugera)
 	(nom "Caminar tandem")
-	(part principal))
+	(part principal)
+	(posicio dret)
+	(suport paret))
 
 ([desplacament-lateral] of  Exercici
 
 	(capacitat equilibri)
 	(dificultat 1)
 	(duradaMin 5)
+	(grupsMusculars inferior)
+	(impacte nul)
+	(intensitat lleugera)
 	(nom "Desplacament lateral")
-	(part escalfament principal))
+	(part escalfament principal)
+	(posicio dret)
+	(suport cadira))
+
+([elevacio-bracos] of  Exercici
+
+	(capacitat forca)
+	(dificultat 1)
+	(duradaMin 5)
+	(grupsMusculars superior)
+	(impacte nul)
+	(intensitat lleugera)
+	(nom "Elevacio de bracos")
+	(part escalfament principal)
+	(posicio dret)
+	(suport cap))
+
+([elevacio-lateral-cama] of  Exercici
+
+	(capacitat equilibri)
+	(dificultat 1)
+	(duradaMin 6)
+	(grupsMusculars inferior)
+	(impacte nul)
+	(intensitat lleugera)
+	(nom "Elevacio lateral de cama")
+	(part principal)
+	(posicio dret)
+	(suport cadira))
+
+([equilibri-ulls-tancats] of  Exercici
+
+	(capacitat equilibri)
+	(dificultat 3)
+	(duradaMin 4)
+	(flagsRisc caiguda)
+	(grupsMusculars inferior)
+	(impacte nul)
+	(intensitat lleugera)
+	(nom "Equilibri amb els ulls tancats")
+	(part principal)
+	(posicio dret)
+	(suport paret))
+
+([estirament-bessons] of  Exercici
+
+	(capacitat flexibilitat)
+	(dificultat 1)
+	(duradaMin 4)
+	(grupsMusculars inferior)
+	(impacte nul)
+	(intensitat lleugera)
+	(nom "Estirament de bessons")
+	(part tornada)
+	(posicio dret)
+	(suport paret))
 
 ([estirament-cames] of  Exercici
 
 	(capacitat flexibilitat)
 	(dificultat 1)
 	(duradaMin 5)
+	(grupsMusculars inferior)
+	(impacte nul)
+	(intensitat lleugera)
 	(nom "Estirament de cames")
-	(part tornada))
+	(part tornada)
+	(posicio assegut)
+	(suport cadira))
 
 ([estirament-coll] of  Exercici
 
 	(capacitat flexibilitat)
 	(dificultat 1)
 	(duradaMin 3)
+	(grupsMusculars superior)
+	(impacte nul)
+	(intensitat lleugera)
 	(nom "Estirament de coll")
-	(part escalfament tornada))
+	(part escalfament tornada)
+	(posicio assegut)
+	(suport cap))
 
 ([estirament-espatlla] of  Exercici
 
 	(capacitat flexibilitat)
 	(dificultat 1)
 	(duradaMin 3)
+	(grupsMusculars superior)
+	(impacte nul)
+	(intensitat lleugera)
 	(nom "Estirament d'espatlla")
-	(part escalfament tornada))
+	(part escalfament tornada)
+	(posicio dret)
+	(suport cap))
+
+([estirament-lumbar] of  Exercici
+
+	(capacitat flexibilitat)
+	(dificultat 1)
+	(duradaMin 4)
+	(flagsRisc flexio-tronc cap-avall protesi-maluc)
+	(grupsMusculars tronc)
+	(impacte nul)
+	(intensitat lleugera)
+	(nom "Estirament lumbar (assegut)")
+	(part tornada)
+	(posicio assegut)
+	(suport cadira))
+
+([estirament-pit] of  Exercici
+
+	(capacitat flexibilitat)
+	(dificultat 1)
+	(duradaMin 3)
+	(grupsMusculars superior)
+	(impacte nul)
+	(intensitat lleugera)
+	(nom "Estirament de pit")
+	(part escalfament tornada)
+	(posicio dret)
+	(suport cap))
+
+([estirament-quadriceps] of  Exercici
+
+	(capacitat flexibilitat)
+	(dificultat 1)
+	(duradaMin 4)
+	(flagsRisc caiguda)
+	(grupsMusculars inferior)
+	(impacte nul)
+	(intensitat lleugera)
+	(nom "Estirament de quadriceps")
+	(part tornada)
+	(posicio dret)
+	(suport paret))
+
+([estirament-triceps] of  Exercici
+
+	(capacitat flexibilitat)
+	(dificultat 1)
+	(duradaMin 3)
+	(grupsMusculars superior)
+	(impacte nul)
+	(intensitat lleugera)
+	(nom "Estirament de triceps")
+	(part tornada)
+	(posicio dret)
+	(suport cap))
+
+([extensio-genoll] of  Exercici
+
+	(capacitat forca)
+	(dificultat 1)
+	(duradaMin 6)
+	(grupsMusculars inferior)
+	(impacte nul)
+	(intensitat lleugera)
+	(nom "Extensio de genoll")
+	(part principal)
+	(posicio assegut)
+	(suport cap))
+
+([extensio-maluc] of  Exercici
+
+	(capacitat forca)
+	(dificultat 1)
+	(duradaMin 6)
+	(grupsMusculars inferior)
+	(impacte nul)
+	(intensitat lleugera)
+	(nom "Extensio de maluc")
+	(part principal)
+	(posicio dret)
+	(suport cadira))
+
+([extensio-triceps] of  Exercici
+
+	(capacitat forca)
+	(dificultat 2)
+	(duradaMin 6)
+	(grupsMusculars superior)
+	(impacte nul)
+	(intensitat moderada)
+	(nom "Extensio de triceps (a la cadira)")
+	(part principal)
+	(posicio assegut)
+	(suport cadira))
+
+([flexio-biceps] of  Exercici
+
+	(capacitat forca)
+	(dificultat 1)
+	(duradaMin 6)
+	(grupsMusculars superior)
+	(impacte nul)
+	(intensitat moderada)
+	(nom "Flexio de biceps")
+	(part principal)
+	(posicio assegut)
+	(suport cap))
+
+([flexio-genoll] of  Exercici
+
+	(capacitat forca)
+	(dificultat 1)
+	(duradaMin 6)
+	(grupsMusculars inferior)
+	(impacte nul)
+	(intensitat lleugera)
+	(nom "Flexio de genoll")
+	(part principal)
+	(posicio dret)
+	(suport cadira))
+
+([flexio-maluc] of  Exercici
+
+	(capacitat forca)
+	(dificultat 1)
+	(duradaMin 6)
+	(flagsRisc protesi-maluc)
+	(grupsMusculars inferior)
+	(impacte nul)
+	(intensitat lleugera)
+	(nom "Flexio de maluc")
+	(part principal)
+	(posicio dret)
+	(suport cadira))
+
+([flexio-plantar] of  Exercici
+
+	(capacitat forca)
+	(dificultat 1)
+	(duradaMin 6)
+	(grupsMusculars inferior)
+	(impacte nul)
+	(intensitat lleugera)
+	(nom "Flexio plantar (de puntetes)")
+	(part principal)
+	(posicio dret)
+	(suport cadira))
 
 ([hipertensio] of  Malaltia
 
 	(flagsProhibits valsalva)
 	(nom "Hipertensio"))
 
+([inclinacio-lateral-tronc] of  Exercici
+
+	(capacitat flexibilitat)
+	(dificultat 1)
+	(duradaMin 3)
+	(grupsMusculars tronc)
+	(impacte nul)
+	(intensitat lleugera)
+	(nom "Inclinacio lateral del tronc")
+	(part escalfament tornada)
+	(posicio dret)
+	(suport cap))
+
+([marxa-al-lloc] of  Exercici
+
+	(capacitat resistencia)
+	(dificultat 1)
+	(duradaMin 4)
+	(grupsMusculars inferior)
+	(impacte nul)
+	(intensitat lleugera)
+	(nom "Marxa al lloc")
+	(part escalfament)
+	(posicio dret)
+	(suport cap))
+
 ([mobilitat-maluc] of  Exercici
 
 	(capacitat flexibilitat)
 	(dificultat 1)
 	(duradaMin 4)
+	(grupsMusculars inferior)
+	(impacte nul)
+	(intensitat lleugera)
 	(nom "Mobilitat de maluc")
-	(part escalfament))
+	(part escalfament)
+	(posicio dret)
+	(suport cadira))
+
+([natacio] of  Exercici
+
+	(capacitat resistencia)
+	(dificultat 2)
+	(duradaMin 20)
+	(grupsMusculars superior inferior tronc)
+	(impacte nul)
+	(intensitat moderada)
+	(nom "Natacio")
+	(part principal)
+	(posicio estirat)
+	(suport cap))
 
 ([osteoporosi] of  Malaltia
 
@@ -130,8 +461,27 @@
 	(dificultat 2)
 	(duradaMin 10)
 	(flagsRisc valsalva)
+	(grupsMusculars superior)
+	(impacte nul)
+	(intensitat moderada)
 	(nom "Pes lleuger")
-	(part principal))
+	(part principal)
+	(posicio dret)
+	(suport cap))
+
+([pujar-escales] of  Exercici
+
+	(capacitat resistencia)
+	(dificultat 2)
+	(duradaMin 8)
+	(flagsRisc caiguda)
+	(grupsMusculars inferior)
+	(impacte baix)
+	(intensitat moderada)
+	(nom "Pujar escales")
+	(part principal)
+	(posicio dret)
+	(suport paret))
 
 ([pujar-esglao] of  Exercici
 
@@ -139,8 +489,52 @@
 	(dificultat 3)
 	(duradaMin 8)
 	(flagsRisc caiguda)
+	(grupsMusculars inferior)
+	(impacte baix)
+	(intensitat moderada)
 	(nom "Pujar un esglao")
-	(part principal))
+	(part principal)
+	(posicio dret)
+	(suport paret))
+
+([respiracio-profunda] of  Exercici
+
+	(capacitat flexibilitat)
+	(dificultat 1)
+	(duradaMin 3)
+	(grupsMusculars tronc)
+	(impacte nul)
+	(intensitat lleugera)
+	(nom "Respiracio profunda")
+	(part tornada)
+	(posicio assegut)
+	(suport cap))
+
+([rotacio-espatlles] of  Exercici
+
+	(capacitat flexibilitat)
+	(dificultat 1)
+	(duradaMin 3)
+	(grupsMusculars superior)
+	(impacte nul)
+	(intensitat lleugera)
+	(nom "Rotacio d'espatlles")
+	(part escalfament tornada)
+	(posicio dret)
+	(suport cap))
+
+([rotacio-turmells] of  Exercici
+
+	(capacitat flexibilitat)
+	(dificultat 1)
+	(duradaMin 3)
+	(grupsMusculars inferior)
+	(impacte nul)
+	(intensitat lleugera)
+	(nom "Rotacio de turmells")
+	(part escalfament)
+	(posicio assegut)
+	(suport cadira))
 
 ([suport-un-peu] of  Exercici
 
@@ -148,5 +542,37 @@
 	(dificultat 2)
 	(duradaMin 5)
 	(flagsRisc caiguda)
+	(grupsMusculars inferior)
+	(impacte nul)
+	(intensitat lleugera)
 	(nom "Suport a un peu")
-	(part principal))
+	(part principal)
+	(posicio dret)
+	(suport cadira))
+
+([tai-txi] of  Exercici
+
+	(capacitat equilibri)
+	(dificultat 2)
+	(duradaMin 20)
+	(grupsMusculars superior inferior tronc)
+	(impacte nul)
+	(intensitat lleugera)
+	(nom "Tai-txi")
+	(part principal)
+	(posicio dret)
+	(suport cap))
+
+([trotar] of  Exercici
+
+	(capacitat resistencia)
+	(dificultat 3)
+	(duradaMin 15)
+	(flagsRisc impacte caiguda)
+	(grupsMusculars inferior)
+	(impacte alt)
+	(intensitat elevada)
+	(nom "Trotar suaument")
+	(part principal)
+	(posicio dret)
+	(suport cap))
