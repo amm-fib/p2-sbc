@@ -1,4 +1,4 @@
-; Mon Nov 30 14:16:10 CET 2026
+; Fri Dec 11 13:19:28 CET 2026
 ; 
 ;+ (version "3.5")
 ;+ (build "Build 660")
@@ -20,9 +20,9 @@
 ([BROWSER_SLOT_NAMES] of  Property_List
 
 	(properties
-		[ontologia_ProjectKB_Class93]
-		[ontologia_ProjectKB_Class94]
-		[ontologia_ProjectKB_Class95]))
+		[ontologia_ProjectKB_Class78]
+		[ontologia_ProjectKB_Class79]
+		[ontologia_ProjectKB_Class80]))
 
 ([CLSES_TAB] of  Widget
 
@@ -62,9 +62,6 @@
 ([INSTANCES_TAB] of  Widget
 
 	(widget_class_name "edu.stanford.smi.protege.widget.InstancesTab"))
-
-([KB_101154_Class0] of  Map
-)
 
 ([KB_192265_Class0] of  String
 
@@ -165,6 +162,9 @@
 
 	(name "classes_file_name")
 	(string_value "ontologia.pont"))
+
+([KB_771073_Class0] of  Map
+)
 
 ([LAYOUT_PROPERTIES] of  Property_List
 
@@ -499,29 +499,29 @@
 ([ontologia_ProjectKB_Class74] of  Property_List
 )
 
+([ontologia_ProjectKB_Class78] of  String
+
+	(name ":INSTANCE-ANNOTATION")
+	(string_value "%3AANNOTATION-TEXT"))
+
+([ontologia_ProjectKB_Class79] of  String
+
+	(name ":META-CLASS")
+	(string_value "%3ANAME"))
+
 ([ontologia_ProjectKB_Class8] of  Property_List
 )
+
+([ontologia_ProjectKB_Class80] of  String
+
+	(name ":PAL-CONSTRAINT")
+	(string_value "%3APAL-NAME"))
 
 ([ontologia_ProjectKB_Class9] of  Widget
 
 	(is_hidden TRUE)
 	(property_list [ontologia_ProjectKB_Class10])
 	(widget_class_name "uk.ac.man.cs.mig.coode.debugger.test.DebuggerTestTab"))
-
-([ontologia_ProjectKB_Class93] of  String
-
-	(name ":INSTANCE-ANNOTATION")
-	(string_value "%3AANNOTATION-TEXT"))
-
-([ontologia_ProjectKB_Class94] of  String
-
-	(name ":PAL-CONSTRAINT")
-	(string_value "%3APAL-NAME"))
-
-([ontologia_ProjectKB_Class95] of  String
-
-	(name ":META-CLASS")
-	(string_value "%3ANAME"))
 
 ([option_instance] of  Options
 
@@ -601,8 +601,8 @@
 	(browser_slot_names [BROWSER_SLOT_NAMES])
 	(customized_instance_widgets
 		[INSTANCE_ANNOTATION_FORM_WIDGET]
-		[STANDARD_SLOT_FORM_WIDGET]
 		[STANDARD_FACET_FORM_WIDGET]
+		[STANDARD_SLOT_FORM_WIDGET]
 		[PAL_FORM_WIDGET]
 		[STANDARD_CLASS_FORM_WIDGET])
 	(default_cls_metaclass ":STANDARD-CLASS")

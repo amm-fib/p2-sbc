@@ -1,14 +1,17 @@
-; Mon Nov 30 14:16:23 CET 2026
+; Fri Dec 11 13:20:21 CET 2026
 ; 
 ;+ (version "3.5")
 ;+ (build "Build 660")
 
 
-(defmodule MAIN (export ?ALL))
-
 (defclass %3ACLIPS_TOP_LEVEL_SLOT_CLASS "Fake class to save top-level slot information"
 	(is-a USER)
 	(role abstract)
+	(slot caigudes
+		(type SYMBOL)
+		(allowed-values cap una-lleu una-amb-lesio recurrents desconegut)
+;+		(cardinality 0 1)
+		(create-accessor read-write))
 	(slot duradaMin
 		(type INTEGER)
 		(range 1 90)
@@ -18,9 +21,19 @@
 		(type INSTANCE)
 ;+		(allowed-classes Exercici)
 		(create-accessor read-write))
+	(slot estatMalalties
+		(type SYMBOL)
+		(allowed-values sense-malalties controlades no-controlades desconegut)
+;+		(cardinality 0 1)
+		(create-accessor read-write))
 	(slot ontologia_Class12
 		(type SYMBOL)
 		(allowed-values escalfament principal tornada)
+;+		(cardinality 0 1)
+		(create-accessor read-write))
+	(slot mobilitat
+		(type SYMBOL)
+		(allowed-values normal limitada amb-suport dependent)
 ;+		(cardinality 0 1)
 		(create-accessor read-write))
 	(slot nom
@@ -42,6 +55,11 @@
 		(allowed-values resistencia forca equilibri flexibilitat)
 ;+		(cardinality 0 1)
 		(create-accessor read-write))
+	(slot activitatsAutonomes
+		(type SYMBOL)
+		(allowed-values caminar escales aixecar-cadira)
+;+		(cardinality 0 1)
+		(create-accessor read-write))
 	(slot tipus
 		(type SYMBOL)
 		(allowed-values escalfament principal tornada)
@@ -52,8 +70,9 @@
 		(allowed-values baix mitja alt)
 ;+		(cardinality 0 1)
 		(create-accessor read-write))
-	(slot ontologia_Class1
-		(type STRING)
+	(slot problemesEquilibri
+		(type SYMBOL)
+		(allowed-values si no desconegut)
 ;+		(cardinality 0 1)
 		(create-accessor read-write))
 	(slot fcRepos
@@ -69,6 +88,15 @@
 	(multislot flagsRisc
 		(type SYMBOL)
 		(allowed-values valsalva impacte caiguda cap-avall flexio-tronc protesi-maluc)
+		(create-accessor read-write))
+	(multislot objectius
+		(type SYMBOL)
+		(allowed-values forca resistencia equilibri flexibilitat)
+		(create-accessor read-write))
+	(slot sintomesAlarma
+		(type INSTANCE)
+;+		(allowed-classes Sintomes)
+;+		(cardinality 0 1)
 		(create-accessor read-write))
 	(slot diesDisponibles
 		(type INTEGER)
@@ -199,9 +227,14 @@
 		(allowed-values sedentari ocasional habitual)
 ;+		(cardinality 0 1)
 		(create-accessor read-write))
-	(slot diesDisponibles
-		(type INTEGER)
-		(range 3 7)
+	(slot caigudes
+		(type SYMBOL)
+		(allowed-values cap una-lleu una-amb-lesio recurrents desconegut)
+;+		(cardinality 0 1)
+		(create-accessor read-write))
+	(slot activitatsAutonomes
+		(type SYMBOL)
+		(allowed-values caminar escales aixecar-cadira)
 ;+		(cardinality 0 1)
 		(create-accessor read-write))
 	(slot nivell
@@ -219,15 +252,44 @@
 		(range 30 90)
 ;+		(cardinality 0 1)
 		(create-accessor read-write))
+	(multislot malalties
+		(type INSTANCE)
+;+		(allowed-classes Malaltia)
+		(create-accessor read-write))
+	(multislot objectius
+		(type SYMBOL)
+		(allowed-values forca resistencia equilibri flexibilitat)
+		(create-accessor read-write))
+	(slot estatMalalties
+		(type SYMBOL)
+		(allowed-values sense-malalties controlades no-controlades desconegut)
+;+		(cardinality 0 1)
+		(create-accessor read-write))
+	(slot mobilitat
+		(type SYMBOL)
+		(allowed-values normal limitada amb-suport dependent)
+;+		(cardinality 0 1)
+		(create-accessor read-write))
+	(slot sintomesAlarma
+		(type INSTANCE)
+;+		(allowed-classes Sintomes)
+;+		(cardinality 0 1)
+		(create-accessor read-write))
+	(slot diesDisponibles
+		(type INTEGER)
+		(range 3 7)
+;+		(cardinality 0 1)
+		(create-accessor read-write))
+	(slot problemesEquilibri
+		(type SYMBOL)
+		(allowed-values si no desconegut)
+;+		(cardinality 0 1)
+		(create-accessor read-write))
 	(slot fcRepos
 		(type INTEGER)
 		(range 0 220)
 		(default 0)
 ;+		(cardinality 0 1)
-		(create-accessor read-write))
-	(multislot malalties
-		(type INSTANCE)
-;+		(allowed-classes Malaltia)
 		(create-accessor read-write)))
 
 (defclass Programa
@@ -237,3 +299,7 @@
 		(type INSTANCE)
 ;+		(allowed-classes Sessio)
 		(create-accessor read-write)))
+
+(defclass Sintomes
+	(is-a USER)
+	(role concrete))
