@@ -1,32 +1,53 @@
+;;; FUNCIONS D'ORDRE
+;;; Per quedar-se amb el valor mes baix quan hi ha diversos criteris (A3, N10)
+
+(deffunction MAIN::ordre-nivell (?n)
+   (switch ?n
+      (case molt-baix then 1)
+      (case baix then 2)
+      (case moderat then 3)
+      (case alt then 4)
+      (default 0))
+)
+
+(deffunction MAIN::ordre-intensitat (?i)
+   (switch ?i
+      (case molt-lleugera then 1)
+      (case lleugera then 2)
+      (case moderada then 3)
+      (default 0))
+)
+
+
 ;;; PERFIL ABSTRACTE de la persona
 ;;; Resultat del subproblema d'ABSTRACCIO. Tots els slots comencen a "desconegut"
 (deftemplate MAIN::perfil
+   ;; Nivell funcional. El criteri mes baix de tots (A1-A4)
+   (slot nivell-funcional
+      (type SYMBOL)
+      (allowed-symbols desconegut molt-baix baix moderat alt)
+      (default desconegut))
+
+   ;; Etapa del programa. Iniciacio si la persona es sedentaria (A5)
+   (slot etapa
+      (type SYMBOL)
+      (allowed-symbols desconegut iniciacio continuacio)
+      (default desconegut))
+
    ;; Grup d'edat (a partir de Persona.edat)
    (slot grup-edat
       (type SYMBOL)
       (allowed-symbols desconegut jove-gran gran molt-gran)
       (default desconegut))
 
-   ;; Forma fisica global (a partir de activitatHabitual + nivell)
-   (slot forma-fisica
-      (type SYMBOL)
-      (allowed-symbols desconegut baixa mitjana alta)
-      (default desconegut))
-
-   ;; Fragilitat: deduida a partir de grup-edat i forma-fisica
-   ;; (regla encadenada: depen d'altres abstraccions)
+   ;; Fragilitat. Deduida a partir de l'edat, la mobilitat i les caigudes
+   ;; (A6, regla encadenada que depen d'altres abstraccions)
    (slot fragilitat
       (type SYMBOL)
       (allowed-symbols desconegut si no)
       (default desconegut))
 
-   ;; Franja de temps per sessio (a partir de Persona.tempsDisponible)
-   (slot franja-temps
-      (type SYMBOL)
-      (allowed-symbols desconegut curta mitjana llarga)
-      (default desconegut))
-
-   ;; Riscos que la persona NO pot assumir: unio dels flagsProhibits
+   ;; Riscos que la persona NO pot assumir. Unio dels flagsProhibits
    ;; de totes les seves malalties. REFINAMENT descartara els
    ;; exercicis amb algun flagsRisc que hi aparegui.
    (multislot restriccions
@@ -34,31 +55,102 @@
       (default (create$))))
 
 
-;;; Resultats classificacio
+;;; Fets auxiliars de l'abstraccio
 
-(deftemplate MAIN::intensitat-recomanada
+;;; Una resposta "no ho se" de la persona (A4)
+(deftemplate MAIN::dada-desconeguda
+   (slot camp
+      (type SYMBOL)
+      (allowed-symbols caigudes problemesEquilibri estatMalalties))
+)
+
+;;; Nivell funcional segons un sol criteri. El final es el mes baix (A3)
+(deftemplate MAIN::criteri-nivell
+   (slot criteri
+      (type SYMBOL)
+      (allowed-symbols autonomia mobilitat activitat dades-incompletes))
    (slot valor
       (type SYMBOL)
-      (allowed-symbols baixa moderada alta))
+      (allowed-symbols molt-baix baix moderat alt))
 )
 
-(deftemplate MAIN::capacitats-prioritaries
-   (multislot capacitats
+
+;;; Resultats classificacio (seguretat)
+
+;;; Motiu d'una decisio, amb el text que mostrara SORTIDA
+;;;   bloqueig    cal una valoracio professional (S1-S3)
+;;;   adaptacio   es genera el programa, pero adaptat (S4)
+;;;   no-generat  REFINAMENT no ha pogut omplir una part (P8)
+(deftemplate MAIN::motiu
+   (slot tipus
       (type SYMBOL)
-      (allowed-symbols resistencia forca equilibri flexibilitat))
+      (allowed-symbols bloqueig adaptacio no-generat))
+   (slot codi
+      (type SYMBOL))
+   (slot text
+      (type STRING))
 )
 
-;;; Resultat del filtratge d'exercicis
-
-(deftemplate MAIN::exercicis-compatibles
-   (multislot exercicis
-      (type INSTANCE-ADDRESS))
-)
-
-;;; Resultat de la construccio de la sessio
-
-(deftemplate MAIN::resultat-sessio
+;;; Estat de seguretat final. Se'n crea un de sol, amb valor explicit,
+;;; quan ja s'han comprovat tots els motius. Si hi ha algun bloqueig,
+;;; preval el bloqueig (S5)
+(deftemplate MAIN::seguretat
    (slot estat
       (type SYMBOL)
-      (allowed-symbols correcta insuficient))
+      (allowed-symbols normal adaptat valoracio-professional))
+)
+
+
+;;; Resultats classificacio (necessitats)
+
+;;; Intensitat que proposa una regla. La final es la mes baixa (N10)
+(deftemplate MAIN::proposta-intensitat
+   (slot valor
+      (type SYMBOL)
+      (allowed-symbols molt-lleugera lleugera moderada))
+   (slot motiu
+      (type STRING))
+)
+
+;;; Intensitat final. "elevada" no es un valor permes (N4).
+;;; Dificultat maxima 1, 2 o 3 segons la intensitat (P2)
+(deftemplate MAIN::intensitat
+   (slot valor
+      (type SYMBOL)
+      (allowed-symbols molt-lleugera lleugera moderada))
+   (slot dificultat-maxima
+      (type INTEGER)
+      (range 1 3))
+)
+
+;;; Capacitat a prioritzar, amb el motiu (N6-N9). Hi pot haver
+;;; diversos fets per a la mateixa capacitat, un per motiu
+(deftemplate MAIN::capacitat-prioritaria
+   (slot capacitat
+      (type SYMBOL)
+      (allowed-symbols resistencia forca equilibri flexibilitat))
+   (slot motiu
+      (type STRING))
+)
+
+;;; Minuts de cada part de la sessio (taula de l'apartat 3.5).
+;;; Si el temps no hi es, s'agafa la fila inferior (50 min -> 45)
+(deftemplate MAIN::minuts-sessio
+   (slot total (type INTEGER) (range 30 90))
+   (slot escalfament (type INTEGER) (range 1 90))
+   (slot principal (type INTEGER) (range 1 90))
+   (slot tornada (type INTEGER) (range 1 90))
+)
+
+
+;;; Resultat de la construccio del programa
+
+;;; Si l'estat es "no-generat", hi ha almenys un motiu de tipus
+;;; no-generat que ho explica (P8)
+(deftemplate MAIN::resultat-programa
+   (slot estat
+      (type SYMBOL)
+      (allowed-symbols generat no-generat))
+   (slot programa
+      (type INSTANCE-NAME))
 )

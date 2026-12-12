@@ -1,13 +1,59 @@
 COM HA DE SER UN CAS DE PROVA?
 
-Un cas de prova ha de tenir 8 respostes, una per linea, ja que de moment tenim
-6 preguntes pero la de malalties son 3 subpreguntes. Un primer exemple seria:
+Un cas de prova es un fitxer amb una resposta per linia, en l'ordre en
+que el sistema fa les preguntes:
 
-    72
-    1
+     1. Edat (65-120)
+     2. Activitat fisica: 1 sedentari, 2 ocasional, 3 habitual
+     3. Una linia si/no per cada malaltia de l'ontologia, en ordre
+        alfabetic del nom. Ara: Artrosi, Hipertensio, Osteoporosi
+     4. NOMES si ha dit que si a alguna malaltia:
+        control: 1 controlades, 2 alguna no controlada, 3 no ho se
+     5. Simptomes d'alarma (si/no)
+     6. NOMES si ha dit que si al punt 5: una linia si/no per cada
+        simptoma, en aquest ordre: dolor al pit, marejos, falta
+        d'aire en repos, malaltia aguda, lesio o operacio recent
+     7. Mobilitat: 1 normal, 2 limitada, 3 amb basto o caminador,
+        4 depen d'una altra persona
+     8. Pot caminar 10 minuts seguits? (si/no)
+     9. Pot pujar un pis d'escales sense ajuda? (si/no)
+    10. Pot aixecar-se d'una cadira sense ajuda? (si/no)
+    11. Caigudes l'ultim any: 1 cap, 2 una sense lesio, 3 una amb
+        lesio, 4 dues o mes, 5 no ho se
+    12. Inestabilitat o por de caure: 1 si, 2 no, 3 no ho se
+    13. Dies a la setmana (3-7)
+    14. Minuts per sessio (30-90)
+
+Amb les 3 malalties actuals, un cas te 14 linies si no te cap malaltia
+ni simptoma, 15 si te alguna malaltia, i 5 mes si diu que ha tingut
+simptomes. Si s'afegeixen malalties a l'ontologia, cal afegir una
+linia al punt 3 de cada cas.
+
+Exemple (llm1.txt): 78 anys, sedentari, artrosi i hipertensio
+controlades, sense simptomes, camina be i es autonom, no ha caigut,
+3 dies de 30 minuts.
+
+    78
     1
     si
+    si
     no
+    1
     no
+    1
+    si
+    si
+    si
+    1
+    2
     3
     30
+
+Nota: llm1.txt i llm2.txt son els casos del primer prototip. Les
+respostes de les preguntes noves (control, simptomes, mobilitat,
+autonomia, caigudes i equilibri) son les de "sense problemes", perque
+els casos originals no les tenien.
+
+Execucio des de l'arrel del repositori:
+
+    clips -f2 src/principal.clp < tests/casos/llm1.txt
