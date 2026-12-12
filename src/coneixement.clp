@@ -19,6 +19,30 @@
 )
 
 
+;;; SIMPTOMES D'ALARMA
+;;; Els fan servir PREGUNTES, CLASSIFICACIO (S1) i SORTIDA
+(deftemplate MAIN::sintoma
+   (slot codi (type SYMBOL))
+   (slot ordre (type INTEGER))
+   (slot text (type STRING))
+)
+
+;;; Simptomes pels quals no es pot fer exercici (S1)
+;;; Els quatre primers surten de l'EFS (p. 48-50), la lesio es sentit comu
+(deffacts MAIN::sintomes-alarma
+   (sintoma (codi dolor-toracic) (ordre 1)
+      (text "Dolor o pressio al pit"))
+   (sintoma (codi desmai) (ordre 2)
+      (text "Marejos forts o perdua de coneixement"))
+   (sintoma (codi dispnea-repos) (ordre 3)
+      (text "Falta d'aire en repos o amb esforcos molt petits"))
+   (sintoma (codi malaltia-aguda) (ordre 4)
+      (text "Una malaltia aguda ara mateix (febre, grip, infeccio)"))
+   (sintoma (codi lesio-recent) (ordre 5)
+      (text "Una lesio, fractura o operacio recent"))
+)
+
+
 ;;; PERFIL ABSTRACTE de la persona
 ;;; Resultat del subproblema d'ABSTRACCIO. Tots els slots comencen a "desconegut"
 (deftemplate MAIN::perfil
@@ -80,11 +104,12 @@
 ;;; Motiu d'una decisio, amb el text que mostrara SORTIDA
 ;;;   bloqueig    cal una valoracio professional (S1-S3)
 ;;;   adaptacio   es genera el programa, pero adaptat (S4)
+;;;   avis        REFINAMENT ha hagut de canviar el pla
 ;;;   no-generat  REFINAMENT no ha pogut omplir una part (P8)
 (deftemplate MAIN::motiu
    (slot tipus
       (type SYMBOL)
-      (allowed-symbols bloqueig adaptacio no-generat))
+      (allowed-symbols bloqueig adaptacio avis no-generat))
    (slot codi
       (type SYMBOL))
    (slot text
@@ -140,6 +165,59 @@
    (slot escalfament (type INTEGER) (range 1 90))
    (slot principal (type INTEGER) (range 1 90))
    (slot tornada (type INTEGER) (range 1 90))
+)
+
+
+;;; Fets auxiliars del refinament
+
+;;; Exercici que la persona pot fer (P1, P2, N4)
+(deftemplate MAIN::apte
+   (slot exercici (type INSTANCE-NAME))
+)
+
+;;; Exercici que no pot fer, amb el motiu
+(deftemplate MAIN::descartat
+   (slot exercici (type INSTANCE-NAME))
+   (slot motiu (type STRING))
+)
+
+;;; Vegades que s'ha fet servir un exercici. Es tria el menys usat (P7)
+(deftemplate MAIN::us-exercici
+   (slot exercici (type INSTANCE-NAME))
+   (slot vegades (type INTEGER) (default 0))
+)
+
+;;; Tros d'una part que s'ha d'omplir amb exercicis d'una capacitat
+;;; ("qualsevol" vol dir que serveix qualsevol capacitat)
+(deftemplate MAIN::bloc
+   (slot sessio (type INSTANCE-NAME))
+   (slot part (type INSTANCE-NAME))
+   (slot capacitat
+      (type SYMBOL)
+      (allowed-symbols resistencia forca equilibri flexibilitat qualsevol))
+   (slot pes (type INTEGER) (default 1))
+   (slot prioritzat (type SYMBOL) (allowed-symbols si no) (default no))
+   ;; Ordre en que s'omple (dia * 100 + posicio dins la sessio)
+   (slot ordre (type INTEGER) (default 0))
+   (slot minuts (type INTEGER) (default 0))
+   (slot restant (type INTEGER) (default 0))
+   (slot estat
+      (type SYMBOL)
+      (allowed-symbols pendent obert complet traspassat incomplet)
+      (default pendent))
+)
+
+;;; Exercici que ja surt en una sessio, per no repetir-lo el mateix dia
+(deftemplate MAIN::exercici-sessio
+   (slot sessio (type INSTANCE-NAME))
+   (slot exercici (type INSTANCE-NAME))
+)
+
+;;; Minuts d'un exercici dins d'una part. Els aerobics es poden escurcar
+(deftemplate MAIN::assignacio
+   (slot part (type INSTANCE-NAME))
+   (slot exercici (type INSTANCE-NAME))
+   (slot minuts (type INTEGER))
 )
 
 

@@ -1,7 +1,7 @@
 NOM_PROJECTE = p2
 FITXER_ZIP = $(NOM_PROJECTE).zip
 
-.PHONY: zip clean
+.PHONY: zip clean exe proves
 
 zip:
 	@rm -f $(FITXER_ZIP)
@@ -19,3 +19,13 @@ clean:
 
 exe:
 	@clips -f2 src/principal.clp
+
+# Executar tots els casos i desar la sortida a tests/resultats
+proves:
+	@mkdir -p tests/resultats
+	@for f in tests/casos/*.txt; do \
+		n=$$(basename $$f); \
+		[ "$$n" = "instruccions.txt" ] && continue; \
+		clips -f2 src/principal.clp < $$f > tests/resultats/$$n; \
+		echo "$$n -> tests/resultats/$$n"; \
+	done

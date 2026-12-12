@@ -1,0 +1,80 @@
+
+===== QUESTIONARI =====
+
+Quina edat tens? (65-120): 
+Amb quina frequencia fas activitat fisica?
+   1. Gairebe mai (sedentari)
+   2. 1 o 2 dies a la setmana
+   3. 3 dies o mes a la setmana
+Opcio: 
+Problema de salut diagnosticat: Artrosi? (si/no): 
+Problema de salut diagnosticat: Colesterol alt? (si/no): 
+Problema de salut diagnosticat: Diabetis? (si/no): 
+Problema de salut diagnosticat: EPOC (malaltia pulmonar obstructiva cronica)? (si/no): 
+Problema de salut diagnosticat: Hipertensio? (si/no): 
+Problema de salut diagnosticat: Malaltia del cor (cardiopatia)? (si/no): 
+Problema de salut diagnosticat: Obesitat? (si/no): 
+Problema de salut diagnosticat: Osteoporosi? (si/no): 
+Problema de salut diagnosticat: Protesi de maluc? (si/no): 
+Ultimament has tingut algun d'aquests simptomes?
+   dolor al pit, marejos forts, falta d'aire en repos,
+   febre o infeccio, o una lesio o operacio recent
+(si/no): 
+   Dolor o pressio al pit? (si/no): 
+   Marejos forts o perdua de coneixement? (si/no): 
+   Falta d'aire en repos o amb esforcos molt petits? (si/no): 
+   Una malaltia aguda ara mateix (febre, grip, infeccio)? (si/no): 
+   Una lesio, fractura o operacio recent? (si/no): 
+Com camines habitualment?
+   1. Sense cap problema
+   2. Amb alguna dificultat, pero sense ajuda
+   3. Amb basto o caminador
+   4. Necessito l'ajuda d'una altra persona
+Opcio: 
+Pots caminar 10 minuts seguits sense aturar-te? (si/no): 
+Pots pujar un pis d'escales sense ajuda? (si/no): 
+Pots aixecar-te d'una cadira sense ajuda? (si/no): 
+Has caigut durant l'ultim any?
+   1. No
+   2. Una vegada, sense fer-me mal
+   3. Una vegada, i em vaig fer mal
+   4. Dues vegades o mes
+   5. No ho se
+Opcio: 
+Et sents inestable o tens por de caure quan camines o et gires?
+   1. Si
+   2. No
+   3. No ho se
+Opcio: 
+Quants dies a la setmana pots fer exercici? (3-7): 
+De quant temps disposes per sessio? (30-90 minuts): 
+Dades registrades correctament!
+
+
+=============== RESULTAT ===============
+
+DADES
+  Edat: 66 anys
+  Activitat fisica: habitual
+  Malalties: cap (estat: sense-malalties)
+  Simptomes d'alarma: dolor-toracic
+  Mobilitat: normal
+  Fa sense ajuda: caminar, escales, aixecar-cadira
+  Caigudes l'ultim any: cap
+  Inestabilitat: no
+  Disponibilitat: 5 dies, 60 minuts per sessio
+
+PERFIL
+  Grup d'edat: jove-gran
+  Nivell funcional: alt
+  Etapa del programa: continuacio
+  Fragilitat: no
+  Riscos a evitar: cap
+
+SEGURETAT: valoracio-professional
+  [S1] Simptoma d'alarma: Dolor o pressio al pit
+
+NO ES GENERA CAP PROGRAMA D'EXERCICI.
+Pels motius anteriors, abans de comencar a fer exercici cal que
+et valori un professional sanitari (metge o infermera). Quan
+t'hagi valorat, pots tornar a fer el questionari.

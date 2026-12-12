@@ -1,4 +1,4 @@
-; Fri Dec 11 13:45:02 CET 2026
+; Fri Dec 11 13:45:14 CET 2026
 ; 
 ;+ (version "3.5")
 ;+ (build "Build 660")
@@ -8,6 +8,10 @@
 (defclass %3ACLIPS_TOP_LEVEL_SLOT_CLASS "Fake class to save top-level slot information"
 	(is-a USER)
 	(role abstract)
+	(multislot capacitatsRecomanades
+		(type SYMBOL)
+		(allowed-values resistencia forca equilibri flexibilitat)
+		(create-accessor read-write))
 	(slot caigudes
 		(type SYMBOL)
 		(allowed-values cap una-lleu una-amb-lesio recurrents desconegut)
@@ -21,11 +25,6 @@
 	(multislot exercicis
 		(type INSTANCE)
 ;+		(allowed-classes Exercici)
-		(create-accessor read-write))
-	(slot ontologia_Class12
-		(type SYMBOL)
-		(allowed-values escalfament principal tornada)
-;+		(cardinality 0 1)
 		(create-accessor read-write))
 	(slot estatMalalties
 		(type SYMBOL)
@@ -70,11 +69,6 @@
 		(type SYMBOL)
 		(allowed-values caminar escales aixecar-cadira)
 		(create-accessor read-write))
-	(slot nivell
-		(type SYMBOL)
-		(allowed-values baix mitja alt)
-;+		(cardinality 0 1)
-		(create-accessor read-write))
 	(slot problemesEquilibri
 		(type SYMBOL)
 		(allowed-values si no desconegut)
@@ -83,12 +77,6 @@
 	(slot impacte
 		(type SYMBOL)
 		(allowed-values nul baix alt)
-;+		(cardinality 0 1)
-		(create-accessor read-write))
-	(slot fcRepos
-		(type INTEGER)
-		(range 0 220)
-		(default 0)
 ;+		(cardinality 0 1)
 		(create-accessor read-write))
 	(multislot sessions
@@ -173,7 +161,27 @@
 	(multislot flagsProhibits
 		(type SYMBOL)
 		(allowed-values valsalva impacte caiguda cap-avall flexio-tronc protesi-maluc)
+		(create-accessor read-write))
+	(multislot capacitatsRecomanades
+		(type SYMBOL)
+		(allowed-values resistencia forca equilibri flexibilitat)
 		(create-accessor read-write)))
+
+(defclass MalaltiaCardiovascular "Malaltia del cor o dels vasos sanguinis (hipertensio, cardiopatia)"
+	(is-a Malaltia)
+	(role concrete))
+
+(defclass MalaltiaMetabolica "Malaltia del metabolisme (diabetis, obesitat, colesterol)"
+	(is-a Malaltia)
+	(role concrete))
+
+(defclass MalaltiaRespiratoria "Malaltia cronica dels pulmons (EPOC)"
+	(is-a Malaltia)
+	(role concrete))
+
+(defclass MalaltiaMusculoesqueletica "Malaltia o condicio dels ossos, les articulacions o els musculs (artrosi, osteoporosi, protesi)"
+	(is-a Malaltia)
+	(role concrete))
 
 (defclass Exercici "Activitat física concreta del catàleg, amb la seva capacitat, dificultat, durada i riscos"
 	(is-a USER)
@@ -283,11 +291,6 @@
 		(type SYMBOL)
 		(allowed-values caminar escales aixecar-cadira)
 		(create-accessor read-write))
-	(slot nivell
-		(type SYMBOL)
-		(allowed-values baix mitja alt)
-;+		(cardinality 0 1)
-		(create-accessor read-write))
 	(slot edat
 		(type INTEGER)
 		(range 65 120)
@@ -328,12 +331,6 @@
 	(slot problemesEquilibri
 		(type SYMBOL)
 		(allowed-values si no desconegut)
-;+		(cardinality 0 1)
-		(create-accessor read-write))
-	(slot fcRepos
-		(type INTEGER)
-		(range 0 220)
-		(default 0)
 ;+		(cardinality 0 1)
 		(create-accessor read-write)))
 

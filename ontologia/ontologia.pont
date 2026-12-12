@@ -7,6 +7,10 @@
 (defclass %3ACLIPS_TOP_LEVEL_SLOT_CLASS "Fake class to save top-level slot information"
 	(is-a USER)
 	(role abstract)
+	(multislot capacitatsRecomanades
+		(type SYMBOL)
+		(allowed-values resistencia forca equilibri flexibilitat)
+		(create-accessor read-write))
 	(single-slot caigudes
 		(type SYMBOL)
 		(allowed-values cap una-lleu una-amb-lesio recurrents desconegut)
@@ -20,11 +24,6 @@
 	(multislot exercicis
 		(type INSTANCE)
 ;+		(allowed-classes Exercici)
-		(create-accessor read-write))
-	(single-slot ontologia_Class12
-		(type SYMBOL)
-		(allowed-values escalfament principal tornada)
-;+		(cardinality 0 1)
 		(create-accessor read-write))
 	(single-slot estatMalalties
 		(type SYMBOL)
@@ -69,11 +68,6 @@
 		(type SYMBOL)
 		(allowed-values caminar escales aixecar-cadira)
 		(create-accessor read-write))
-	(single-slot nivell
-		(type SYMBOL)
-		(allowed-values baix mitja alt)
-;+		(cardinality 0 1)
-		(create-accessor read-write))
 	(single-slot problemesEquilibri
 		(type SYMBOL)
 		(allowed-values si no desconegut)
@@ -82,12 +76,6 @@
 	(single-slot impacte
 		(type SYMBOL)
 		(allowed-values nul baix alt)
-;+		(cardinality 0 1)
-		(create-accessor read-write))
-	(single-slot fcRepos
-		(type INTEGER)
-		(range 0 220)
-		(default 0)
 ;+		(cardinality 0 1)
 		(create-accessor read-write))
 	(multislot sessions
@@ -172,7 +160,27 @@
 	(multislot flagsProhibits
 		(type SYMBOL)
 		(allowed-values valsalva impacte caiguda cap-avall flexio-tronc protesi-maluc)
+		(create-accessor read-write))
+	(multislot capacitatsRecomanades
+		(type SYMBOL)
+		(allowed-values resistencia forca equilibri flexibilitat)
 		(create-accessor read-write)))
+
+(defclass MalaltiaCardiovascular "Malaltia del cor o dels vasos sanguinis (hipertensio, cardiopatia)"
+	(is-a Malaltia)
+	(role concrete))
+
+(defclass MalaltiaMetabolica "Malaltia del metabolisme (diabetis, obesitat, colesterol)"
+	(is-a Malaltia)
+	(role concrete))
+
+(defclass MalaltiaRespiratoria "Malaltia cronica dels pulmons (EPOC)"
+	(is-a Malaltia)
+	(role concrete))
+
+(defclass MalaltiaMusculoesqueletica "Malaltia o condicio dels ossos, les articulacions o els musculs (artrosi, osteoporosi, protesi)"
+	(is-a Malaltia)
+	(role concrete))
 
 (defclass Exercici "Activitat física concreta del catàleg, amb la seva capacitat, dificultat, durada i riscos"
 	(is-a USER)
@@ -282,11 +290,6 @@
 		(type SYMBOL)
 		(allowed-values caminar escales aixecar-cadira)
 		(create-accessor read-write))
-	(single-slot nivell
-		(type SYMBOL)
-		(allowed-values baix mitja alt)
-;+		(cardinality 0 1)
-		(create-accessor read-write))
 	(single-slot edat
 		(type INTEGER)
 		(range 65 120)
@@ -327,12 +330,6 @@
 	(single-slot problemesEquilibri
 		(type SYMBOL)
 		(allowed-values si no desconegut)
-;+		(cardinality 0 1)
-		(create-accessor read-write))
-	(single-slot fcRepos
-		(type INTEGER)
-		(range 0 220)
-		(default 0)
 ;+		(cardinality 0 1)
 		(create-accessor read-write)))
 

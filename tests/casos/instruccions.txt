@@ -6,7 +6,9 @@ que el sistema fa les preguntes:
      1. Edat (65-120)
      2. Activitat fisica: 1 sedentari, 2 ocasional, 3 habitual
      3. Una linia si/no per cada malaltia de l'ontologia, en ordre
-        alfabetic del nom. Ara: Artrosi, Hipertensio, Osteoporosi
+        alfabetic del nom (9 linies):
+          Artrosi, Colesterol alt, Diabetis, EPOC, Hipertensio,
+          Malaltia del cor, Obesitat, Osteoporosi, Protesi de maluc
      4. NOMES si ha dit que si a alguna malaltia:
         control: 1 controlades, 2 alguna no controlada, 3 no ho se
      5. Simptomes d'alarma (si/no)
@@ -24,36 +26,54 @@ que el sistema fa les preguntes:
     13. Dies a la setmana (3-7)
     14. Minuts per sessio (30-90)
 
-Amb les 3 malalties actuals, un cas te 14 linies si no te cap malaltia
-ni simptoma, 15 si te alguna malaltia, i 5 mes si diu que ha tingut
-simptomes. Si s'afegeixen malalties a l'ontologia, cal afegir una
-linia al punt 3 de cada cas.
+Un cas te 20 linies si no te cap malaltia ni simptoma, 21 si te alguna
+malaltia, i 5 mes si diu que ha tingut simptomes. Si s'afegeix una
+malaltia a l'ontologia, cal afegir-ne la linia al punt 3 de cada cas,
+en la posicio que li toqui per ordre alfabetic.
 
-Exemple (llm1.txt): 78 anys, sedentari, artrosi i hipertensio
-controlades, sense simptomes, camina be i es autonom, no ha caigut,
-3 dies de 30 minuts.
 
-    78
-    1
-    si
-    si
-    no
-    1
-    no
-    1
-    si
-    si
-    si
-    1
-    2
-    3
-    30
+ELS CASOS
 
-Nota: llm1.txt i llm2.txt son els casos del primer prototip. Les
-respostes de les preguntes noves (control, simptomes, mobilitat,
-autonomia, caigudes i equilibri) son les de "sense problemes", perque
-els casos originals no les tenien.
+Casos del primer prototip (les respostes de les preguntes noves son
+les de "sense problemes", perque els casos originals no les tenien):
 
-Execucio des de l'arrel del repositori:
+  llm1   78 anys, sedentari, artrosi i hipertensio controlades,
+         autonom, 3 dies de 30 min. Diverses malalties (N10).
+  llm2   67 anys, actiu, sense malalties, 6 dies de 75 min.
+         Programa normal amb un dia de recuperacio (P6).
+
+Casos que va proposar l'expert LLM 2 (ChatGPT):
+
+  cas1   82 anys, actiu, autonom, sense malalties, 5 dies de 60 min.
+         L'edat sola no limita: programa normal i intensitat moderada.
+  cas2   68 anys, sedentari, diabetis controlada, 3 dies de 45 min.
+         Programa adaptat i sessions mixtes (P5).
+  cas3   74 anys, sedentari, artrosi controlada, camina amb basto,
+         4 dies de 45 min. Es l'exemple de l'apartat 3.3.
+  cas4   71 anys, dues caigudes o mes l'ultim any. Bloqueig (S3).
+  cas5   76 anys, hipertensio controlada, bona mobilitat, 6 dies de
+         75 min. Adaptat, sense exercicis amb valsalva.
+  cas6   66 anys, actiu, dolor al pit. Bloqueig (S1).
+
+Casos nous, que no es van fer servir durant el desenvolupament:
+
+  cas7   87 anys, sedentari, EPOC, hipertensio i osteoporosi, caminador,
+         una caiguda amb lesio, inestable, 7 dies de 90 min. Fragil,
+         diverses malalties i limit de durada per nivell baix.
+  cas8   72 anys, actiu, colesterol i protesi de maluc, no sap si ha
+         caigut ni si es inestable, 7 dies de 90 min. Dades
+         desconegudes (A4) i contraindicacio de protesi de maluc.
+  cas9   69 anys, actiu, malaltia del cor no controlada. Bloqueig (S2).
+  cas10  92 anys, depen d'una altra persona per caminar, cap autonomia,
+         3 dies de 30 min. Nivell molt baix i intensitat molt lleugera.
+
+
+EXECUCIO
+
+Un cas, des de l'arrel del repositori:
 
     clips -f2 src/principal.clp < tests/casos/llm1.txt
+
+Tots els casos, desant la sortida real a tests/resultats/:
+
+    make proves

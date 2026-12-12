@@ -1,18 +1,19 @@
 ;;; Netejar l'entorn
 (clear)
 
-;;; Carregar l'ontologia
-(load "ontologia/ontologia_clips.pont")
+;;; Carregar l'ontologia (load* no mostra res mentre carrega)
+(load* "ontologia/ontologia_clips.pont")
 
 ;;; Carregar les plantilles dels fets de treball (perfil...)
-(load "src/coneixement.clp")
+(load* "src/coneixement.clp")
 
-;;; Carregar els moduls
-(load "src/preguntes.clp")
-(load "src/abstraccio.clp")
-(load "src/classificacio.clp")
-(load "src/refinament.clp")
-(load "src/sortida.clp")
+;;; Carregar els moduls (refinament.clp inclou FILTRATGE, PLANIFICACIO
+;;; i CONSTRUCCIO)
+(load* "src/preguntes.clp")
+(load* "src/abstraccio.clp")
+(load* "src/classificacio.clp")
+(load* "src/refinament.clp")
+(load* "src/sortida.clp")
 
 ;;; Inicialitzar l'entorn
 (reset)

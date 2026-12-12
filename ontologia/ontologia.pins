@@ -43,11 +43,6 @@
 	(posicio dret)
 	(suport cap))
 
-([artrosi] of  Malaltia
-
-	(flagsProhibits impacte)
-	(nom "Artrosi"))
-
 ([ball-suau] of  Exercici
 
 	(capacitat resistencia)
@@ -393,11 +388,6 @@
 	(posicio dret)
 	(suport cadira))
 
-([hipertensio] of  Malaltia
-
-	(flagsProhibits valsalva)
-	(nom "Hipertensio"))
-
 ([inclinacio-lateral-tronc] of  Exercici
 
 	(capacitat flexibilitat)
@@ -449,11 +439,6 @@
 	(part principal)
 	(posicio estirat)
 	(suport cap))
-
-([osteoporosi] of  Malaltia
-
-	(flagsProhibits caiguda impacte)
-	(nom "Osteoporosi"))
 
 ([pes-lleuger] of  Exercici
 
@@ -576,3 +561,55 @@
 	(part principal)
 	(posicio dret)
 	(suport cap))
+
+([artrosi] of  MalaltiaMusculoesqueletica
+
+	(capacitatsRecomanades resistencia forca)
+	(flagsProhibits impacte)
+	(nom "Artrosi"))
+
+([colesterol] of  MalaltiaMetabolica
+
+	(capacitatsRecomanades resistencia)
+	(nom "Colesterol alt"))
+
+([diabetis] of  MalaltiaMetabolica
+
+	(capacitatsRecomanades resistencia forca)
+	(flagsProhibits impacte)
+	(nom "Diabetis"))
+
+([epoc] of  MalaltiaRespiratoria
+
+	(capacitatsRecomanades resistencia)
+	(flagsProhibits valsalva)
+	(nom "EPOC (malaltia pulmonar obstructiva cronica)"))
+
+([hipertensio] of  MalaltiaCardiovascular
+
+	(capacitatsRecomanades resistencia)
+	(flagsProhibits valsalva)
+	(nom "Hipertensio"))
+
+([cardiopatia] of  MalaltiaCardiovascular
+
+	(capacitatsRecomanades resistencia)
+	(flagsProhibits valsalva)
+	(nom "Malaltia del cor (cardiopatia)"))
+
+([obesitat] of  MalaltiaMetabolica
+
+	(capacitatsRecomanades resistencia)
+	(flagsProhibits impacte)
+	(nom "Obesitat"))
+
+([osteoporosi] of  MalaltiaMusculoesqueletica
+
+	(capacitatsRecomanades forca equilibri)
+	(flagsProhibits impacte flexio-tronc)
+	(nom "Osteoporosi"))
+
+([protesi-maluc] of  MalaltiaMusculoesqueletica
+
+	(flagsProhibits protesi-maluc)
+	(nom "Protesi de maluc"))

@@ -1,0 +1,194 @@
+
+===== QUESTIONARI =====
+
+Quina edat tens? (65-120): 
+Amb quina frequencia fas activitat fisica?
+   1. Gairebe mai (sedentari)
+   2. 1 o 2 dies a la setmana
+   3. 3 dies o mes a la setmana
+Opcio: 
+Problema de salut diagnosticat: Artrosi? (si/no): 
+Problema de salut diagnosticat: Colesterol alt? (si/no): 
+Problema de salut diagnosticat: Diabetis? (si/no): 
+Problema de salut diagnosticat: EPOC (malaltia pulmonar obstructiva cronica)? (si/no): 
+Problema de salut diagnosticat: Hipertensio? (si/no): 
+Problema de salut diagnosticat: Malaltia del cor (cardiopatia)? (si/no): 
+Problema de salut diagnosticat: Obesitat? (si/no): 
+Problema de salut diagnosticat: Osteoporosi? (si/no): 
+Problema de salut diagnosticat: Protesi de maluc? (si/no): 
+Ultimament has tingut algun d'aquests simptomes?
+   dolor al pit, marejos forts, falta d'aire en repos,
+   febre o infeccio, o una lesio o operacio recent
+(si/no): 
+Com camines habitualment?
+   1. Sense cap problema
+   2. Amb alguna dificultat, pero sense ajuda
+   3. Amb basto o caminador
+   4. Necessito l'ajuda d'una altra persona
+Opcio: 
+Pots caminar 10 minuts seguits sense aturar-te? (si/no): 
+Pots pujar un pis d'escales sense ajuda? (si/no): 
+Pots aixecar-te d'una cadira sense ajuda? (si/no): 
+Has caigut durant l'ultim any?
+   1. No
+   2. Una vegada, sense fer-me mal
+   3. Una vegada, i em vaig fer mal
+   4. Dues vegades o mes
+   5. No ho se
+Opcio: 
+Et sents inestable o tens por de caure quan camines o et gires?
+   1. Si
+   2. No
+   3. No ho se
+Opcio: 
+Quants dies a la setmana pots fer exercici? (3-7): 
+De quant temps disposes per sessio? (30-90 minuts): 
+Dades registrades correctament!
+
+
+=============== RESULTAT ===============
+
+DADES
+  Edat: 67 anys
+  Activitat fisica: habitual
+  Malalties: cap (estat: sense-malalties)
+  Simptomes d'alarma: cap
+  Mobilitat: normal
+  Fa sense ajuda: caminar, escales, aixecar-cadira
+  Caigudes l'ultim any: cap
+  Inestabilitat: no
+  Disponibilitat: 6 dies, 75 minuts per sessio
+
+PERFIL
+  Grup d'edat: jove-gran
+  Nivell funcional: alt
+  Etapa del programa: continuacio
+  Fragilitat: no
+  Riscos a evitar: cap
+
+SEGURETAT: normal
+
+INTENSITAT: moderada (exercicis de dificultat 3 o menys)
+  Esforc moderat: 12 o 13 a l'escala de Borg (6-20).
+  Has de poder parlar mentre fas l'exercici. Si no pots, baixa el ritme.
+  - Bon nivell funcional i activitat regular -> moderada
+
+DURADA DE CADA SESSIO: 75 minuts (10 d'escalfament, 55 de part principal, 10 de tornada a la calma)
+  Avis: Capacitat equilibri: 11 minuts no s'han pogut omplir amb exercicis aptes d'aquesta capacitat; s'han completat amb altres exercicis
+
+EXERCICIS DESCARTATS
+  - Trotar suaument: intensitat elevada
+
+=========== PROGRAMA SETMANAL ===========
+6 sessions. Els dies que no surten son de descans.
+
+Dilluns: sessio C, mixta (resistencia, forca i equilibri)
+  Escalfament (10 min)
+    - Caminar: 10 min, resistencia
+  Part principal (55 min)
+    - Ball suau: 15 min, resistencia
+    - Banda elastica: 10 min, forca, amb una cadira
+    - Aixecar-se de la cadira: 8 min, forca, amb una cadira
+    - Elevacio lateral de cama: 6 min, equilibri, amb una cadira
+    - Caminar de talons: 5 min, equilibri, amb una cadira
+    - Caminar tandem: 5 min, equilibri, recolzat a la paret
+    - Desplacament lateral: 5 min, equilibri, amb una cadira
+    - Pauses per descansar: 1 min
+  Tornada a la calma (10 min)
+    - Estirament de cames: 5 min, flexibilitat, amb una cadira
+    - Estirament de bessons: 4 min, flexibilitat, recolzat a la paret
+    - Pauses per descansar: 1 min
+
+Dimarts: sessio A, aerobica (resistencia)
+  Escalfament (10 min)
+    - Elevacio de bracos: 5 min, forca
+    - Marxa al lloc: 4 min, resistencia
+    - Pauses per descansar: 1 min
+  Part principal (55 min)
+    - Aquagim: 20 min, resistencia
+    - Bicicleta estatica: 15 min, resistencia
+    - Suport a un peu: 5 min, equilibri, amb una cadira
+    - Equilibri amb els ulls tancats: 4 min, equilibri, recolzat a la paret
+    - Elevacio lateral de cama: 6 min, equilibri, amb una cadira
+    - Pauses per descansar: 5 min
+  Tornada a la calma (10 min)
+    - Estirament lumbar (assegut): 4 min, flexibilitat, amb una cadira
+    - Estirament de quadriceps: 4 min, flexibilitat, recolzat a la paret
+    - Pauses per descansar: 2 min
+
+Dimecres: sessio B, forca i equilibri
+  Escalfament (10 min)
+    - Mobilitat de maluc: 4 min, flexibilitat, amb una cadira
+    - Estirament de coll: 3 min, flexibilitat
+    - Estirament d'espatlla: 3 min, flexibilitat
+  Part principal (55 min)
+    - Pes lleuger: 10 min, forca
+    - Pujar un esglao: 8 min, forca, recolzat a la paret
+    - Abdominals a la cadira: 6 min, forca, amb una cadira
+    - Extensio de genoll: 6 min, forca
+    - Elevacio de bracos: 5 min, forca
+    - Tai-txi: 20 min, equilibri
+  Tornada a la calma (10 min)
+    - Estirament de pit: 3 min, flexibilitat
+    - Estirament de triceps: 3 min, flexibilitat
+    - Inclinacio lateral del tronc: 3 min, flexibilitat
+    - Pauses per descansar: 1 min
+
+Dijous: sessio A, aerobica (resistencia)
+  Escalfament (10 min)
+    - Rotacio d'espatlles: 3 min, flexibilitat
+    - Rotacio de turmells: 3 min, flexibilitat, amb una cadira
+    - Marxa al lloc: 4 min, resistencia
+  Part principal (55 min)
+    - Natacio: 20 min, resistencia
+    - Caminar rapid: 15 min, resistencia
+    - Caminar de talons: 5 min, equilibri, amb una cadira
+    - Caminar tandem: 5 min, equilibri, recolzat a la paret
+    - Desplacament lateral: 5 min, equilibri, amb una cadira
+    - Equilibri amb els ulls tancats: 4 min, equilibri, recolzat a la paret
+    - Pauses per descansar: 1 min
+  Tornada a la calma (10 min)
+    - Respiracio profunda: 3 min, flexibilitat
+    - Estirament de cames: 5 min, flexibilitat, amb una cadira
+    - Pauses per descansar: 2 min
+
+Divendres: sessio C, mixta (resistencia, forca i equilibri)
+  Escalfament (10 min)
+    - Caminar: 10 min, resistencia
+  Part principal (55 min)
+    - Pujar escales: 8 min, resistencia, recolzat a la paret
+    - Ball suau: 10 min, resistencia
+    - Extensio de maluc: 6 min, forca, amb una cadira
+    - Extensio de triceps (a la cadira): 6 min, forca, amb una cadira
+    - Flexio de biceps: 6 min, forca
+    - Suport a un peu: 5 min, equilibri, amb una cadira
+    - Elevacio lateral de cama: 6 min, equilibri, amb una cadira
+    - Caminar de talons: 5 min, equilibri, amb una cadira
+    - Pauses per descansar: 3 min
+  Tornada a la calma (10 min)
+    - Estirament de bessons: 4 min, flexibilitat, recolzat a la paret
+    - Estirament lumbar (assegut): 4 min, flexibilitat, amb una cadira
+    - Pauses per descansar: 2 min
+
+Dissabte: sessio D, suau, de recuperacio activa
+  Escalfament (10 min)
+    - Mobilitat de maluc: 4 min, flexibilitat, amb una cadira
+    - Estirament de coll: 3 min, flexibilitat
+    - Estirament d'espatlla: 3 min, flexibilitat
+  Part principal (55 min)
+    - Bicicleta estatica: 15 min, resistencia
+    - Caminar: 10 min, resistencia
+    - Desplacament lateral: 5 min, equilibri, amb una cadira
+    - Elevacio lateral de cama: 6 min, equilibri, amb una cadira
+    - Caminar de talons: 5 min, equilibri, amb una cadira
+    - Flexio de genoll: 6 min, forca, amb una cadira
+    - Flexio de maluc: 6 min, forca, amb una cadira
+    - Pauses per descansar: 2 min
+  Tornada a la calma (10 min)
+    - Estirament de quadriceps: 4 min, flexibilitat, recolzat a la paret
+    - Estirament de pit: 3 min, flexibilitat
+    - Estirament de triceps: 3 min, flexibilitat
+
+Recorda: aquest programa no substitueix l'opinio del teu metge.
+Atura't si notes dolor al pit, mareig o falta d'aire, i consulta'l.
+=========================================
