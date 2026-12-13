@@ -79,6 +79,24 @@
       (text "Ha caigut dues vegades o mes durant l'ultim any; cal valorar-ne la causa")))
 )
 
+;;; Mobilitat dependent: necessita valoracio individual
+(defrule CLASSIFICACIO::s3-mobilitat-dependent
+   (declare (salience 40))
+   (object (is-a Persona) (mobilitat dependent))
+   =>
+   (assert (motiu (tipus bloqueig) (codi S3)
+      (text "Necessita ajuda d'una altra persona per caminar; cal valoracio professional")))
+)
+
+;;; Caiguda amb lesio: cal comprovar la recuperacio
+(defrule CLASSIFICACIO::s3-caiguda-amb-lesio
+   (declare (salience 40))
+   (object (is-a Persona) (caigudes una-amb-lesio))
+   =>
+   (assert (motiu (tipus bloqueig) (codi S3)
+      (text "Ha patit una caiguda amb lesio; cal valoracio abans de generar el programa")))
+)
+
 
 ;;; Motius d'adaptacio (S4)
 
@@ -94,7 +112,7 @@
 ;;; Mobilitat reduida
 (defrule CLASSIFICACIO::s4-mobilitat-reduida
    (declare (salience 30))
-   (object (is-a Persona) (mobilitat ?m&limitada|amb-suport|dependent))
+   (object (is-a Persona) (mobilitat ?m&limitada|amb-suport))
    =>
    (assert (motiu (tipus adaptacio) (codi S4)
       (text (str-cat "Mobilitat reduida (" ?m ")"))))
@@ -112,7 +130,7 @@
 ;;; Una caiguda
 (defrule CLASSIFICACIO::s4-caiguda
    (declare (salience 30))
-   (object (is-a Persona) (caigudes una-lleu|una-amb-lesio))
+   (object (is-a Persona) (caigudes una-lleu))
    =>
    (assert (motiu (tipus adaptacio) (codi S4)
       (text "Ha caigut una vegada durant l'ultim any")))
@@ -175,7 +193,7 @@
    (seguretat (estat ~valoracio-professional))
    (perfil (nivell-funcional molt-baix))
    =>
-   (assert (proposta-intensitat (valor molt-lleugera)
+   (assert (proposta-intensitat (valor lleugera)
       (motiu "Nivell funcional molt baix")))
 )
 
@@ -231,7 +249,7 @@
    (not (intensitat))
    =>
    (assert (intensitat (valor ?v)
-      (dificultat-maxima (ordre-intensitat ?v))))
+      (dificultat-maxima (+ 1 (ordre-intensitat ?v)))))
 )
 
 

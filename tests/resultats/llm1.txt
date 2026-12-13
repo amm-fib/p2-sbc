@@ -90,9 +90,20 @@ DURADA DE CADA SESSIO: 30 minuts (5 d'escalfament, 15 de part principal, 10 de t
 
 EXERCICIS DESCARTATS
   - Trotar suaument: dificultat 3 (maxim 2), contraindicat (impacte), intensitat elevada
-  - Pes lleuger: contraindicat (valsalva)
+  - Pes lleuger: intensitat superior a la recomanada, contraindicat (valsalva)
+  - Abdominals a la cadira: intensitat superior a la recomanada
+  - Aixecar-se de la cadira: intensitat superior a la recomanada
+  - Aquagim: intensitat superior a la recomanada
+  - Ball suau: intensitat superior a la recomanada
+  - Banda elastica: intensitat superior a la recomanada
+  - Bicicleta estatica: intensitat superior a la recomanada
+  - Caminar rapid: intensitat superior a la recomanada
+  - Extensio de triceps (a la cadira): intensitat superior a la recomanada
+  - Flexio de biceps: intensitat superior a la recomanada
+  - Natacio: intensitat superior a la recomanada
+  - Pujar escales: intensitat superior a la recomanada
+  - Pujar un esglao: dificultat 3 (maxim 2), intensitat superior a la recomanada
   - Equilibri amb els ulls tancats: dificultat 3 (maxim 2)
-  - Pujar un esglao: dificultat 3 (maxim 2)
 
 =========== PROGRAMA SETMANAL ===========
 3 sessions. Els dies que no surten son de descans.
@@ -101,7 +112,7 @@ Dilluns: sessio C, mixta (resistencia, forca i equilibri)
   Escalfament (5 min)
     - Desplacament lateral: 5 min, equilibri, amb una cadira
   Part principal (15 min)
-    - Pujar escales: 5 min, resistencia, recolzat a la paret
+    - Caminar: 5 min, resistencia
     - Elevacio de bracos: 5 min, forca
     - Caminar de talons: 5 min, equilibri, amb una cadira
   Tornada a la calma (10 min)
@@ -127,7 +138,7 @@ Divendres: sessio C, mixta (resistencia, forca i equilibri)
     - Mobilitat de maluc: 4 min, flexibilitat, amb una cadira
     - Pauses per descansar: 1 min
   Part principal (15 min)
-    - Ball suau: 5 min, resistencia
+    - Caminar: 5 min, resistencia
     - Elevacio de bracos: 5 min, forca
     - Suport a un peu: 5 min, equilibri, amb una cadira
   Tornada a la calma (10 min)

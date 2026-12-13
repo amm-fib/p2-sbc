@@ -89,6 +89,8 @@ CAPACITATS PRIORITARIES
   - resistencia: Ve d'una vida sedentaria
 
 DURADA DE CADA SESSIO: 45 minuts (10 d'escalfament, 30 de part principal, 5 de tornada a la calma)
+  Avis: Capacitat resistencia: 8 minuts no s'han pogut omplir amb exercicis aptes d'aquesta capacitat; s'han completat amb altres exercicis
+  Avis: Capacitat resistencia: 10 minuts no s'han pogut omplir amb exercicis aptes d'aquesta capacitat; s'han completat amb altres exercicis
 
 EXERCICIS DESCARTATS
   - Trotar suaument: dificultat 3 (maxim 2), risc de caiguda sense suport (persona fragil), contraindicat (impacte), te impacte (mobilitat reduida), intensitat elevada
@@ -97,13 +99,21 @@ EXERCICIS DESCARTATS
   - Estirament de pit: dret i sense suport (mobilitat reduida)
   - Estirament de triceps: dret i sense suport (mobilitat reduida)
   - Inclinacio lateral del tronc: dret i sense suport (mobilitat reduida)
-  - Pes lleuger: dret i sense suport (mobilitat reduida)
+  - Pes lleuger: intensitat superior a la recomanada, dret i sense suport (mobilitat reduida)
   - Rotacio d'espatlles: dret i sense suport (mobilitat reduida)
   - Tai-txi: equilibri sense suport (persona fragil), dret i sense suport (mobilitat reduida)
-  - Ball suau: risc de caiguda sense suport (persona fragil), te impacte (mobilitat reduida)
-  - Caminar rapid: te impacte (mobilitat reduida)
-  - Pujar escales: te impacte (mobilitat reduida)
-  - Pujar un esglao: dificultat 3 (maxim 2), te impacte (mobilitat reduida)
+  - Ball suau: intensitat superior a la recomanada, risc de caiguda sense suport (persona fragil), te impacte (mobilitat reduida)
+  - Caminar rapid: intensitat superior a la recomanada, te impacte (mobilitat reduida)
+  - Pujar escales: intensitat superior a la recomanada, te impacte (mobilitat reduida)
+  - Pujar un esglao: dificultat 3 (maxim 2), intensitat superior a la recomanada, te impacte (mobilitat reduida)
+  - Abdominals a la cadira: intensitat superior a la recomanada
+  - Aixecar-se de la cadira: intensitat superior a la recomanada
+  - Aquagim: intensitat superior a la recomanada
+  - Banda elastica: intensitat superior a la recomanada
+  - Bicicleta estatica: intensitat superior a la recomanada
+  - Extensio de triceps (a la cadira): intensitat superior a la recomanada
+  - Flexio de biceps: intensitat superior a la recomanada
+  - Natacio: intensitat superior a la recomanada
   - Equilibri amb els ulls tancats: dificultat 3 (maxim 2)
 
 =========== PROGRAMA SETMANAL ===========
@@ -113,10 +123,11 @@ Dilluns: sessio C, mixta (resistencia, forca i equilibri)
   Escalfament (10 min)
     - Caminar: 10 min, resistencia
   Part principal (30 min)
-    - Bicicleta estatica: 10 min, resistencia
-    - Banda elastica: 10 min, forca, amb una cadira
+    - Extensio de genoll: 6 min, forca
     - Elevacio lateral de cama: 6 min, equilibri, amb una cadira
-    - Pauses per descansar: 4 min
+    - Extensio de maluc: 6 min, forca, amb una cadira
+    - Flexio de genoll: 6 min, forca, amb una cadira
+    - Flexio de maluc: 6 min, forca, amb una cadira
   Tornada a la calma (5 min)
     - Estirament de cames: 5 min, flexibilitat, amb una cadira
 
@@ -126,10 +137,11 @@ Dimarts: sessio A, aerobica (resistencia)
     - Marxa al lloc: 4 min, resistencia
     - Pauses per descansar: 1 min
   Part principal (30 min)
-    - Bicicleta estatica: 15 min, resistencia
+    - Caminar: 10 min, resistencia
     - Caminar de talons: 5 min, equilibri, amb una cadira
     - Caminar tandem: 5 min, equilibri, recolzat a la paret
-    - Pauses per descansar: 5 min
+    - Flexio plantar (de puntetes): 6 min, forca, amb una cadira
+    - Pauses per descansar: 4 min
   Tornada a la calma (5 min)
     - Estirament de bessons: 4 min, flexibilitat, recolzat a la paret
     - Pauses per descansar: 1 min
@@ -141,10 +153,10 @@ Dijous: sessio C, mixta (resistencia, forca i equilibri)
     - Rotacio de turmells: 3 min, flexibilitat, amb una cadira
   Part principal (30 min)
     - Caminar: 10 min, resistencia
-    - Aixecar-se de la cadira: 8 min, forca, amb una cadira
+    - Extensio de genoll: 6 min, forca
     - Suport a un peu: 5 min, equilibri, amb una cadira
     - Caminar de talons: 5 min, equilibri, amb una cadira
-    - Pauses per descansar: 2 min
+    - Pauses per descansar: 4 min
   Tornada a la calma (5 min)
     - Estirament lumbar (assegut): 4 min, flexibilitat, amb una cadira
     - Pauses per descansar: 1 min
@@ -155,10 +167,11 @@ Divendres: sessio A, aerobica (resistencia)
     - Marxa al lloc: 4 min, resistencia
     - Pauses per descansar: 1 min
   Part principal (30 min)
-    - Bicicleta estatica: 15 min, resistencia
+    - Caminar: 10 min, resistencia
     - Elevacio lateral de cama: 6 min, equilibri, amb una cadira
     - Caminar tandem: 5 min, equilibri, recolzat a la paret
-    - Pauses per descansar: 4 min
+    - Extensio de maluc: 6 min, forca, amb una cadira
+    - Pauses per descansar: 3 min
   Tornada a la calma (5 min)
     - Estirament de quadriceps: 4 min, flexibilitat, recolzat a la paret
     - Pauses per descansar: 1 min

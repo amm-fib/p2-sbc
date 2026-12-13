@@ -12,9 +12,9 @@
 
 (deffunction MAIN::ordre-intensitat (?i)
    (switch ?i
-      (case molt-lleugera then 1)
-      (case lleugera then 2)
-      (case moderada then 3)
+      (case lleugera then 1)
+      (case moderada then 2)
+      (case elevada then 3)
       (default 0))
 )
 
@@ -132,7 +132,7 @@
 (deftemplate MAIN::proposta-intensitat
    (slot valor
       (type SYMBOL)
-      (allowed-symbols molt-lleugera lleugera moderada))
+      (allowed-symbols lleugera moderada))
    (slot motiu
       (type STRING))
 )
@@ -142,7 +142,7 @@
 (deftemplate MAIN::intensitat
    (slot valor
       (type SYMBOL)
-      (allowed-symbols molt-lleugera lleugera moderada))
+      (allowed-symbols lleugera moderada))
    (slot dificultat-maxima
       (type INTEGER)
       (range 1 3))

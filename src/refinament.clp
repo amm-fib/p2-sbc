@@ -74,6 +74,20 @@
    (assert (descartat (exercici ?e) (motiu "intensitat elevada")))
 )
 
+;;; Intensitat superior a la recomanada
+(defrule FILTRATGE::descartar-intensitat-superior
+   (declare (salience 10))
+   (intensitat (valor ?recomanada))
+   (object (is-a Exercici) (name ?e) (intensitat ?i))
+   (test (and
+      (neq ?i elevada)
+      (> (ordre-intensitat ?i)
+         (ordre-intensitat ?recomanada))))
+   =>
+   (assert (descartat (exercici ?e)
+      (motiu "intensitat superior a la recomanada")))
+)
+
 ;;; Persona fragil: equilibri sense suport (sentit comu)
 (defrule FILTRATGE::descartar-equilibri-sense-suport
    (declare (salience 10))

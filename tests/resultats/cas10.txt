@@ -66,91 +66,12 @@ PERFIL
   Fragilitat: si
   Riscos a evitar: cap
 
-SEGURETAT: adaptat
-  [S4] Mobilitat reduida (dependent)
+SEGURETAT: valoracio-professional
   [S4] Es sent inestable o te por de caure
   [S4] Persona fragil: nomes exercicis d'equilibri amb suport
+  [S3] Necessita ajuda d'una altra persona per caminar; cal valoracio professional
 
-INTENSITAT: molt-lleugera (exercicis de dificultat 1 o menys)
-  Esforc molt suau: menys de 10 a l'escala de Borg (6-20).
-  Has de poder parlar mentre fas l'exercici. Si no pots, baixa el ritme.
-  - Nivell funcional molt baix -> molt-lleugera
-
-CAPACITATS PRIORITARIES
-  - equilibri: Necessita suport per caminar
-  - equilibri: Es sent inestable o te por de caure
-  - forca: Li costa aixecar-se d'una cadira sense ajuda
-  - forca: Li costa pujar escales sense ajuda
-  - resistencia: No pot caminar 10 minuts seguits
-  - resistencia: Ve d'una vida sedentaria
-
-DURADA DE CADA SESSIO: 30 minuts (5 d'escalfament, 20 de part principal, 5 de tornada a la calma)
-
-EXERCICIS DESCARTATS
-  - Trotar suaument: dificultat 3 (maxim 1), risc de caiguda sense suport (persona fragil), dret i sense suport (necessita ajuda per caminar), te impacte (mobilitat reduida), intensitat elevada
-  - Elevacio de bracos: dret i sense suport (mobilitat reduida)
-  - Estirament d'espatlla: dret i sense suport (mobilitat reduida)
-  - Estirament de pit: dret i sense suport (mobilitat reduida)
-  - Estirament de triceps: dret i sense suport (mobilitat reduida)
-  - Inclinacio lateral del tronc: dret i sense suport (mobilitat reduida)
-  - Pes lleuger: dificultat 2 (maxim 1), dret i sense suport (mobilitat reduida)
-  - Rotacio d'espatlles: dret i sense suport (mobilitat reduida)
-  - Tai-txi: dificultat 2 (maxim 1), equilibri sense suport (persona fragil), dret i sense suport (mobilitat reduida)
-  - Ball suau: dificultat 2 (maxim 1), risc de caiguda sense suport (persona fragil), dret i sense suport (necessita ajuda per caminar), te impacte (mobilitat reduida)
-  - Caminar rapid: dificultat 2 (maxim 1), dret i sense suport (necessita ajuda per caminar), te impacte (mobilitat reduida)
-  - Pujar escales: dificultat 2 (maxim 1), te impacte (mobilitat reduida)
-  - Pujar un esglao: dificultat 3 (maxim 1), te impacte (mobilitat reduida)
-  - Aquagim: dificultat 2 (maxim 1), dret i sense suport (necessita ajuda per caminar)
-  - Caminar: dret i sense suport (necessita ajuda per caminar)
-  - Marxa al lloc: dret i sense suport (necessita ajuda per caminar)
-  - Abdominals a la cadira: dificultat 2 (maxim 1)
-  - Banda elastica: dificultat 2 (maxim 1)
-  - Caminar tandem: dificultat 2 (maxim 1)
-  - Equilibri amb els ulls tancats: dificultat 3 (maxim 1)
-  - Extensio de triceps (a la cadira): dificultat 2 (maxim 1)
-  - Natacio: dificultat 2 (maxim 1)
-  - Suport a un peu: dificultat 2 (maxim 1)
-
-=========== PROGRAMA SETMANAL ===========
-3 sessions. Els dies que no surten son de descans.
-
-Dilluns: sessio C, mixta (resistencia, forca i equilibri)
-  Escalfament (5 min)
-    - Desplacament lateral: 5 min, equilibri, amb una cadira
-  Part principal (20 min)
-    - Bicicleta estatica: 6 min, resistencia
-    - Extensio de genoll: 6 min, forca
-    - Elevacio lateral de cama: 6 min, equilibri, amb una cadira
-    - Pauses per descansar: 2 min
-  Tornada a la calma (5 min)
-    - Estirament de cames: 5 min, flexibilitat, amb una cadira
-
-Dimecres: sessio C, mixta (resistencia, forca i equilibri)
-  Escalfament (5 min)
-    - Mobilitat de maluc: 4 min, flexibilitat, amb una cadira
-    - Pauses per descansar: 1 min
-  Part principal (20 min)
-    - Bicicleta estatica: 6 min, resistencia
-    - Extensio de maluc: 6 min, forca, amb una cadira
-    - Caminar de talons: 5 min, equilibri, amb una cadira
-    - Pauses per descansar: 3 min
-  Tornada a la calma (5 min)
-    - Estirament de bessons: 4 min, flexibilitat, recolzat a la paret
-    - Pauses per descansar: 1 min
-
-Divendres: sessio C, mixta (resistencia, forca i equilibri)
-  Escalfament (5 min)
-    - Estirament de coll: 3 min, flexibilitat
-    - Pauses per descansar: 2 min
-  Part principal (20 min)
-    - Bicicleta estatica: 6 min, resistencia
-    - Flexio de biceps: 6 min, forca
-    - Elevacio lateral de cama: 6 min, equilibri, amb una cadira
-    - Pauses per descansar: 2 min
-  Tornada a la calma (5 min)
-    - Estirament lumbar (assegut): 4 min, flexibilitat, amb una cadira
-    - Pauses per descansar: 1 min
-
-Recorda: aquest programa no substitueix l'opinio del teu metge.
-Atura't si notes dolor al pit, mareig o falta d'aire, i consulta'l.
-=========================================
+NO ES GENERA CAP PROGRAMA D'EXERCICI.
+Pels motius anteriors, abans de comencar a fer exercici cal que
+et valori un professional sanitari (metge o infermera). Quan
+t'hagi valorat, pots tornar a fer el questionari.

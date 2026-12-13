@@ -149,8 +149,6 @@
    (printout t crlf "INTENSITAT: " ?v " (exercicis de dificultat " ?d
                " o menys)" crlf)
    (switch ?v
-      (case molt-lleugera then
-         (printout t "  Esforc molt suau: menys de 10 a l'escala de Borg (6-20)." crlf))
       (case lleugera then
          (printout t "  Esforc suau: 10 o 11 a l'escala de Borg (6-20)." crlf))
       (case moderada then
